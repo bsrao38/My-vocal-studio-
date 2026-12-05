@@ -1,2126 +1,2027 @@
-```html
+Copy the complete code below (from <!DOCTYPE html> to </html> without any extra backticks) and paste it into your GitHub index.html file, then tap Commit changes.
 <!DOCTYPE html>
-<html lang="te">
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Cinema Vocal Studio Pro | సినిమా వోకల్ స్టూడియో ప్రో</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+Telugu:wght@400;600;700&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg-obsidian: #0B0D14;
-      --bg-card: #141824;
-      --bg-input: #0D101A;
-      --border-slate: #232A3E;
-      --gold: #F5B041;
-      --cyan: #22D3EE;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#0b0f19">
+<title>Cinema Vocal Studio Pro</title>
+<style>
+  :root {
+    --bg: #090d16;
+    --card: #121826;
+    --card2: #192234;
+    --border: #25314a;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --cyan: #22d3ee;
+    --gold: #f59e0b;
+    --red: #ef4444;
+    --green: #10b981;
+    --blue: #3b82f6;
+    --purple: #a855f7;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Telugu", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding-bottom: 92px;
+    overflow-x: hidden;
+  }
 
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
+  /* Header */
+  .topbar {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(9, 13, 22, 0.96);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 14px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .logo {
+    width: 36px; height: 36px; border-radius: 10px; flex-shrink: 0;
+    background: linear-gradient(135deg, #22d3ee, #3b82f6, #a855f7);
+    display: flex; align-items: center; justify-content: center; font-size: 19px;
+    box-shadow: 0 0 14px rgba(34,211,238,0.3);
+  }
+  .brand-text h1 { font-size: 15px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mic-status { font-size: 11px; color: var(--muted); display: flex; align-items: center; gap: 6px; margin-top: 2px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: #64748b; display: inline-block; }
+  .dot.on { background: var(--green); box-shadow: 0 0 8px var(--green); }
+  .dot.rec { background: var(--red); box-shadow: 0 0 8px var(--red); animation: pulse 1s infinite; }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.35; } }
+  .clip-pill {
+    font-size: 10px; font-weight: 800; padding: 4px 8px; border-radius: 6px;
+    background: #1e293b; color: #64748b; border: 1px solid #334155; letter-spacing: 0.5px;
+  }
+  .clip-pill.active { background: var(--red); color: #fff; border-color: #f87171; box-shadow: 0 0 10px rgba(239,68,68,0.6); }
 
-    body {
-      background-color: var(--bg-obsidian);
-      color: #F1F5F9;
-      font-family: 'Inter', 'Noto Sans Telugu', system-ui, -apple-system, sans-serif;
-      padding-bottom: 108px;
-      overflow-x: hidden;
-    }
+  /* Main Navigation Tabs */
+  .main-tabs {
+    position: sticky; top: 57px; z-index: 45;
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+    padding: 8px 12px;
+    background: #0d1320;
+    border-bottom: 1px solid var(--border);
+  }
+  .tab-btn {
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--muted);
+    padding: 10px 6px;
+    border-radius: 10px;
+    font-size: 13px; font-weight: 700;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: 5px;
+    transition: all 0.15s;
+  }
+  .tab-btn.active {
+    background: linear-gradient(135deg, rgba(34,211,238,0.18), rgba(59,130,246,0.22));
+    color: #fff;
+    border-color: var(--cyan);
+    box-shadow: 0 0 12px rgba(34,211,238,0.18);
+  }
 
-    /* Custom Pro-Audio Range Sliders */
-    input[type="range"] {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 100%;
-      height: 7px;
-      border-radius: 999px;
-      background: #1E2538;
-      outline: none;
-      cursor: pointer;
-    }
+  /* Tab Panels */
+  .container { max-width: 680px; margin: 0 auto; padding: 12px; }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; animation: fadeIn 0.18s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
-    input[type="range"]::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #22D3EE, #0284C7);
-      border: 2px solid #E0F2FE;
-      box-shadow: 0 0 10px rgba(34, 211, 238, 0.55);
-      cursor: pointer;
-    }
+  /* Cards */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px;
+    margin-bottom: 12px;
+  }
+  .card-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    margin-bottom: 10px;
+  }
+  .card-title { font-size: 14px; font-weight: 700; color: #f8fafc; display: flex; align-items: center; gap: 6px; }
+  .card-sub { font-size: 11px; color: var(--muted); }
 
-    input[type="range"].gold-slider::-webkit-slider-thumb {
-      background: linear-gradient(135deg, #F5B041, #D97706);
-      border-color: #FEF3C7;
-      box-shadow: 0 0 10px rgba(245, 176, 65, 0.55);
-    }
+  /* Buttons */
+  .btn {
+    border: 1px solid var(--border);
+    background: var(--card2);
+    color: var(--text);
+    padding: 9px 12px;
+    border-radius: 10px;
+    font-size: 12.5px; font-weight: 700;
+    cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    transition: transform 0.1s, opacity 0.15s, background 0.15s;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn-cyan { background: linear-gradient(135deg, #06b6d4, #2563eb); border: none; color: #fff; }
+  .btn-gold { background: linear-gradient(135deg, #f59e0b, #d97706); border: none; color: #090d16; }
+  .btn-green { background: linear-gradient(135deg, #10b981, #059669); border: none; color: #fff; }
+  .btn-red { background: rgba(239,68,68,0.15); border-color: rgba(239,68,68,0.45); color: #fca5a5; }
+  .btn-active-gold { background: var(--gold); color: #090d16; border-color: var(--gold); }
+  .btn-active-red { background: var(--red); color: #fff; border-color: var(--red); }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .btn-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .btn-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 
-    /* Toggle Switch */
-    .studio-switch {
-      position: relative;
-      display: inline-block;
-      width: 46px;
-      height: 25px;
-      flex-shrink: 0;
-    }
+  /* Meter */
+  .meter-wrap { background: #070b13; border: 1px solid var(--border); border-radius: 10px; padding: 10px; }
+  .meter-top { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); margin-bottom: 6px; }
+  .meter-bar-bg {
+    height: 14px; border-radius: 7px; background: #161f30; overflow: hidden; position: relative;
+  }
+  .meter-bar-fill {
+    height: 100%; width: 0%;
+    background: linear-gradient(90deg, #10b981 0%, #22d3ee 60%, #f59e0b 84%, #ef4444 100%);
+    transition: width 0.05s linear;
+  }
+  .meter-peak {
+    position: absolute; top: 0; bottom: 0; width: 3px; background: #fff; left: 0%;
+    transition: left 0.08s linear;
+  }
 
-    .studio-switch input {
-      opacity: 0;
-      width: 0;
-      height: 0;
-    }
+  /* Waveform Timeline */
+  .wave-box {
+    position: relative;
+    background: #070b13;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    height: 142px;
+    cursor: pointer;
+    touch-action: none;
+    margin-bottom: 10px;
+  }
+  .wave-box canvas { width: 100%; height: 100%; display: block; }
+  .wave-badges {
+    position: absolute; top: 7px; left: 8px; right: 8px;
+    display: flex; justify-content: space-between; align-items: center;
+    pointer-events: none;
+  }
+  .badge {
+    font-size: 10.5px; font-weight: 700; padding: 3px 7px; border-radius: 6px;
+    background: rgba(15,23,42,0.85); border: 1px solid var(--border);
+  }
+  .badge-cyan { color: var(--cyan); border-color: rgba(34,211,238,0.35); }
+  .badge-gold { color: var(--gold); border-color: rgba(245,158,11,0.35); }
+  .time-row {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 12px; font-family: monospace; color: var(--muted);
+    margin-bottom: 10px;
+  }
 
-    .studio-slider {
-      position: absolute;
-      inset: 0;
-      background: #273049;
-      border-radius: 999px;
-      transition: 0.2s;
-      cursor: pointer;
-    }
+  /* Sliders & Toggles */
+  .ctrl { margin-bottom: 12px; }
+  .ctrl:last-child { margin-bottom: 0; }
+  .ctrl-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; font-size: 12.5px; }
+  .ctrl-val { font-family: monospace; font-size: 12px; font-weight: 700; color: var(--cyan); }
+  .ctrl-val.gold { color: var(--gold); }
+  input[type="range"] {
+    -webkit-appearance: none; appearance: none;
+    width: 100%; height: 6px; border-radius: 4px;
+    background: #23304a; outline: none;
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none; appearance: none;
+    width: 20px; height: 20px; border-radius: 50%;
+    background: var(--cyan); border: 2px solid #fff; cursor: pointer;
+    box-shadow: 0 0 8px rgba(34,211,238,0.5);
+  }
+  input[type="range"].gold-slider::-webkit-slider-thumb {
+    background: var(--gold); box-shadow: 0 0 8px rgba(245,158,11,0.5);
+  }
+  .toggle-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 10px 12px; border-radius: 10px; background: var(--card2); border: 1px solid var(--border);
+    margin-bottom: 10px;
+  }
+  .toggle-label strong { display: block; font-size: 13px; }
+  .toggle-label span { display: block; font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .switch { position: relative; width: 46px; height: 26px; flex-shrink: 0; }
+  .switch input { opacity: 0; width: 0; height: 0; }
+  .slider-sw {
+    position: absolute; inset: 0; background: #334155; border-radius: 26px; transition: 0.2s; cursor: pointer;
+  }
+  .slider-sw:before {
+    content: ""; position: absolute; width: 20px; height: 20px; left: 3px; top: 3px;
+    background: #fff; border-radius: 50%; transition: 0.2s;
+  }
+  .switch input:checked + .slider-sw { background: var(--cyan); }
+  .switch input:checked + .slider-sw:before { transform: translateX(20px); }
 
-    .studio-slider::before {
-      content: "";
-      position: absolute;
-      width: 19px;
-      height: 19px;
-      left: 3px;
-      bottom: 3px;
-      background: #fff;
-      border-radius: 50%;
-      transition: 0.2s;
-    }
+  select {
+    width: 100%; padding: 10px 12px; border-radius: 10px;
+    background: var(--card2); color: var(--text); border: 1px solid var(--border);
+    font-size: 13px; outline: none;
+  }
 
-    .studio-switch input:checked + .studio-slider {
-      background: #22D3EE;
-    }
+  /* Presets Grid */
+  .preset-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .preset-card {
+    text-align: left; padding: 10px; border-radius: 11px;
+    background: var(--card2); border: 1px solid var(--border);
+    color: var(--text); cursor: pointer; transition: 0.15s;
+  }
+  .preset-card.active {
+    border-color: var(--cyan);
+    background: rgba(34,211,238,0.12);
+    box-shadow: 0 0 10px rgba(34,211,238,0.15);
+  }
+  .preset-card strong { display: block; font-size: 12.5px; }
+  .preset-card span { display: block; font-size: 10.5px; color: var(--muted); margin-top: 2px; }
 
-    .studio-switch input:checked + .studio-slider::before {
-      transform: translateX(21px);
-    }
+  /* Sub-tabs inside Effects */
+  .sub-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 12px; }
+  .sub-tab {
+    padding: 8px 4px; border-radius: 9px; font-size: 12px; font-weight: 700;
+    background: var(--card2); border: 1px solid var(--border); color: var(--muted); cursor: pointer;
+  }
+  .sub-tab.active { background: var(--gold); color: #090d16; border-color: var(--gold); }
+  .sub-panel { display: none; }
+  .sub-panel.active { display: block; }
 
-    /* Accordion styling */
-    details > summary {
-      list-style: none;
-      cursor: pointer;
-    }
+  /* Mini Player on Effects Tab */
+  .mini-player {
+    display: flex; align-items: center; gap: 8px;
+    background: linear-gradient(135deg, #141e33, #111827);
+    border: 1px solid rgba(34,211,238,0.35);
+    border-radius: 12px; padding: 10px 12px; margin-bottom: 12px;
+  }
+  .mini-progress-wrap { flex: 1; min-width: 0; }
+  .mini-time { font-size: 11px; font-family: monospace; color: var(--cyan); margin-bottom: 4px; display: flex; justify-content: space-between; }
 
-    details > summary::-webkit-details-marker {
-      display: none;
-    }
+  /* Bottom Fixed Transport Bar */
+  .transport {
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 60;
+    background: rgba(9, 13, 22, 0.97);
+    backdrop-filter: blur(12px);
+    border-top: 1px solid var(--border);
+    padding: 10px 12px;
+  }
+  .transport-inner {
+    max-width: 680px; margin: 0 auto;
+    display: grid; grid-template-columns: 46px 1fr 1fr 68px; gap: 8px; align-items: center;
+  }
+  .t-btn {
+    height: 46px; border-radius: 12px; border: none; font-size: 13.5px; font-weight: 800;
+    cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px;
+  }
+  .t-rew { background: var(--gold); color: #090d16; font-size: 16px; }
+  .t-rec { background: linear-gradient(135deg, #ef4444, #dc2626); color: #fff; }
+  .t-rec.recording { background: #fff; color: #dc2626; box-shadow: 0 0 14px rgba(239,68,68,0.7); }
+  .t-play { background: linear-gradient(135deg, #06b6d4, #2563eb); color: #fff; }
+  .t-fx {
+    background: rgba(245,158,11,0.15); border: 1.5px solid var(--gold); color: var(--gold);
+    flex-direction: column; line-height: 1.1; font-size: 11px;
+  }
+  .t-fx.raw { background: #1e293b; border-color: #64748b; color: #94a3b8; }
 
-    details[open] .chevron {
-      transform: rotate(180deg);
-    }
+  /* Checklist */
+  .check-item {
+    display: flex; align-items: flex-start; gap: 8px; padding: 8px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.06); font-size: 12.5px; line-height: 1.45;
+  }
+  .check-item:last-child { border-bottom: none; }
+  .check-item input { margin-top: 3px; width: 16px; height: 16px; accent-color: var(--cyan); }
 
-    .chevron {
-      transition: transform 0.2s ease;
-    }
-
-    /* Recording Pulse */
-    @keyframes recPulse {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
-      50% { box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
-    }
-
-    .rec-active {
-      animation: recPulse 1.1s infinite;
-      background: #DC2626 !important;
-    }
-
-    /* Toast */
-    #toast {
-      position: fixed;
-      top: 76px;
-      left: 50%;
-      transform: translateX(-50%) translateY(-20px);
-      opacity: 0;
-      pointer-events: none;
-      transition: all 0.25s ease;
-      z-index: 100;
-    }
-
-    #toast.show {
-      transform: translateX(-50%) translateY(0);
-      opacity: 1;
-    }
-  </style>
+  /* Countdown & Toast */
+  .countdown-overlay {
+    position: fixed; inset: 0; z-index: 100;
+    background: rgba(5, 8, 15, 0.85);
+    display: none; align-items: center; justify-content: center; flex-direction: column;
+  }
+  .countdown-overlay.show { display: flex; }
+  .countdown-num { font-size: 96px; font-weight: 900; color: var(--cyan); text-shadow: 0 0 30px rgba(34,211,238,0.7); }
+  .toast {
+    position: fixed; top: 116px; left: 50%; transform: translateX(-50%);
+    background: #1e293b; color: #fff; border: 1px solid var(--cyan);
+    padding: 9px 16px; border-radius: 99px; font-size: 12.5px; font-weight: 600;
+    z-index: 120; opacity: 0; pointer-events: none; transition: opacity 0.25s;
+    max-width: 92vw; text-align: center; box-shadow: 0 6px 20px rgba(0,0,0,0.5);
+  }
+  .toast.show { opacity: 1; }
+  .gr-bar-bg { height: 8px; border-radius: 4px; background: #161f30; overflow: hidden; margin-top: 5px; }
+  .gr-bar-fill { height: 100%; width: 0%; background: var(--gold); transition: width 0.06s; }
+  .hidden-file { display: none; }
+</style>
 </head>
-<body class="antialiased selection:bg-cyan-500/30">
+<body>
 
-  <!-- ==================== STICKY TOP STATUS BAR ==================== -->
-  <header class="sticky top-0 z-40 bg-[#0B0D14]/95 backdrop-blur-md border-b border-[#232A3E] px-3 py-2.5">
-    <div class="max-w-3xl mx-auto flex items-center justify-between gap-2">
-      <div class="flex items-center gap-2.5 min-w-0">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-400 to-amber-400 flex items-center justify-center text-lg shadow-lg shadow-cyan-500/20 flex-shrink-0">
-          🎙️
-        </div>
-        <div class="min-w-0">
-          <h1 class="text-sm sm:text-base font-extrabold tracking-tight text-white truncate">
-            Cinema Vocal Studio Pro
-          </h1>
-          <div class="flex items-center gap-1.5 text-[10px] text-slate-400 truncate">
-            <span id="topMicDot" class="w-2 h-2 rounded-full bg-slate-500 flex-shrink-0"></span>
-            <span id="topMicName" class="truncate">Mic Disconnected</span>
-            <span>•</span>
-            <span id="topSampleRate">-- kHz</span>
-          </div>
-        </div>
+<!-- Top Header -->
+<header class="topbar">
+  <div class="brand">
+    <div class="logo">🎙️</div>
+    <div class="brand-text">
+      <h1>Cinema Vocal Studio Pro</h1>
+      <div class="mic-status">
+        <span class="dot" id="statusDot"></span>
+        <span id="statusText">Mic Ready (Tap Record)</span>
       </div>
-
-      <!-- Mini Live Output/Input VU + Clip LED + Guide -->
-      <div class="flex items-center gap-2 flex-shrink-0">
-        <div class="hidden xs:flex flex-col items-end gap-0.5">
-          <div class="w-20 h-2 bg-[#1A2033] rounded-full overflow-hidden">
-            <div id="topVuBar" class="h-full w-0 bg-gradient-to-r from-emerald-400 via-amber-400 to-red-500 transition-[width] duration-75"></div>
-          </div>
-          <span class="text-[9px] text-slate-400 font-mono">METER</span>
-        </div>
-        <span id="topClipLed" class="px-1.5 py-0.5 rounded text-[9px] font-bold bg-slate-800 text-slate-500 border border-slate-700">CLIP</span>
-        <button id="btnOpenGuide" class="px-2.5 py-1.5 rounded-lg bg-[#141824] hover:bg-[#1E2538] border border-amber-400/40 text-amber-300 text-xs font-bold transition">
-          📖 Setup Guide
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <!-- Toast Banner -->
-  <div id="toast" class="max-w-[92vw] px-4 py-2.5 rounded-full bg-[#141824] border border-cyan-400/60 text-cyan-100 text-xs font-semibold shadow-2xl text-center"></div>
-
-  <!-- ==================== MAIN WORKSPACE ==================== -->
-  <main class="max-w-3xl mx-auto px-3 pt-3 space-y-3">
-
-    <!-- 1. USB-C MICROPHONE & RAW STUDIO CAPTURE -->
-    <section class="bg-[#141824] border border-[#232A3E] rounded-2xl p-3.5 shadow-xl">
-      <div class="flex items-center justify-between gap-2 mb-3">
-        <div>
-          <h2 class="text-sm font-bold text-white flex items-center gap-1.5">
-            <span class="text-cyan-400">1.</span> USB-C Mic & Raw Capture <span class="text-xs font-normal text-slate-400">(మైక్ సెటప్)</span>
-          </h2>
-        </div>
-        <button id="btnConnectMic" class="px-3 py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-white text-xs font-bold shadow-md active:scale-95 transition">
-          🔌 Connect / Refresh Mic
-        </button>
-      </div>
-
-      <!-- Mic Selector -->
-      <div class="mb-3">
-        <select id="micSelect" class="w-full bg-[#0D101A] border border-[#232A3E] rounded-xl px-3 py-2.5 text-xs text-slate-100 focus:outline-none focus:border-cyan-400">
-          <option value="">-- Click "Connect / Refresh Mic" to select Fifine USB-C --</option>
-        </select>
-      </div>
-
-      <!-- Raw Studio Mode & Live FX Monitor Toggles -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-3">
-        <div class="flex items-center justify-between gap-2 bg-[#0D101A] border border-[#232A3E] rounded-xl p-2.5">
-          <div>
-            <div class="text-xs font-bold text-white">Raw Studio Mode (రా మోడ్)</div>
-            <div class="text-[10px] text-slate-400">Echo/Noise/AGC OFF for Fifine richness</div>
-          </div>
-          <label class="studio-switch">
-            <input type="checkbox" id="chkRawMode" checked />
-            <span class="studio-slider"></span>
-          </label>
-        </div>
-
-        <div class="flex items-center justify-between gap-2 bg-[#0D101A] border border-[#232A3E] rounded-xl p-2.5">
-          <div>
-            <div class="text-xs font-bold text-white">Live FX Monitoring (లైవ్ మానిటర్)</div>
-            <div class="text-[10px] text-amber-300/90">Use Fifine 3.5mm jack for 0-lag; turn ON for FX ear</div>
-          </div>
-          <label class="studio-switch">
-            <input type="checkbox" id="chkLiveMonitor" />
-            <span class="studio-slider"></span>
-          </label>
-        </div>
-      </div>
-
-      <!-- Input Mic Gain + Canvas VU Meter -->
-      <div class="bg-[#0D101A] border border-[#232A3E] rounded-xl p-3">
-        <div class="flex items-center justify-between text-xs mb-1.5">
-          <span class="font-semibold text-slate-200">Mic Input Gain / Trim (మైక్ గెయిన్)</span>
-          <span id="valMicGain" class="font-mono text-cyan-400 bg-cyan-500/10 px-2 py-0.5 rounded">1.00x</span>
-        </div>
-        <input type="range" id="rngMicGain" min="0.2" max="3.0" step="0.05" value="1.0" />
-
-        <div class="mt-3">
-          <div class="flex items-center justify-between text-[10px] text-slate-400 mb-1">
-            <span>LIVE INPUT LEVEL (RMS + PEAK HOLD)</span>
-            <span id="valInputDb" class="font-mono text-emerald-400">-∞ dB</span>
-          </div>
-          <canvas id="vuCanvas" class="w-full h-5 rounded-md bg-[#07090E] block"></canvas>
-        </div>
-      </div>
-    </section>
-
-    <!-- 2. INTERACTIVE DUAL WAVEFORM & LOSSLESS PCM RECORDER -->
-    <section class="bg-[#141824] border border-[#232A3E] rounded-2xl p-3.5 shadow-xl">
-      <div class="flex items-center justify-between gap-2 mb-2.5 flex-wrap">
-        <h2 class="text-sm font-bold text-white flex items-center gap-1.5">
-          <span class="text-amber-400">2.</span> Studio Timeline & PCM Recorder <span class="text-xs font-normal text-slate-400">(రికార్డింగ్)</span>
-        </h2>
-        <div class="flex items-center gap-1.5">
-          <button id="btnUploadVocal" class="px-2.5 py-1.5 rounded-lg bg-[#0D101A] border border-amber-400/40 text-amber-300 text-[11px] font-bold hover:bg-[#1E2538]">
-            📂 Upload Vocal
-          </button>
-          <input type="file" id="fileVocal" accept="audio/*" class="hidden" />
-          <button id="btnClearVocal" class="px-2.5 py-1.5 rounded-lg bg-[#0D101A] border border-red-500/40 text-red-300 text-[11px] font-bold hover:bg-red-950/40">
-            🗑️ Clear
-          </button>
-        </div>
-      </div>
-
-      <!-- Interactive Dual Waveform Canvas -->
-      <div class="relative bg-[#07090E] border border-[#232A3E] rounded-xl overflow-hidden mb-2.5">
-        <canvas id="waveCanvas" class="w-full h-32 block cursor-pointer touch-none"></canvas>
-        <div id="countdownOverlay" class="hidden absolute inset-0 bg-black/75 flex items-center justify-center">
-          <span id="countdownNum" class="text-6xl font-black text-amber-400 drop-shadow-lg">3</span>
-        </div>
-        <div class="absolute top-1.5 left-2 flex items-center gap-2 text-[10px] pointer-events-none">
-          <span class="px-1.5 py-0.5 rounded bg-cyan-500/20 text-cyan-300 font-semibold">Cyan: Backing</span>
-          <span class="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 font-semibold">Gold: Vocal</span>
-        </div>
-        <div id="vocalTakeBadge" class="absolute top-1.5 right-2 text-[10px] px-2 py-0.5 rounded bg-slate-900/90 text-slate-300 border border-slate-700 pointer-events-none">
-          No Vocal Recorded
-        </div>
-      </div>
-
-      <!-- Quick Controls: Count-in, Solo Vocal, Mute Backing -->
-      <div class="grid grid-cols-3 gap-2">
-        <label class="flex items-center justify-between gap-1.5 bg-[#0D101A] border border-[#232A3E] rounded-xl px-2.5 py-2 cursor-pointer">
-          <span class="text-[11px] font-semibold text-slate-200">3-2-1 Count</span>
-          <input type="checkbox" id="chkCountIn" checked class="accent-amber-400 w-4 h-4" />
-        </label>
-        <button id="btnSoloVocal" class="py-2 px-2 rounded-xl bg-[#0D101A] border border-[#232A3E] text-[11px] font-bold text-slate-300 transition">
-          🎤 Solo Vocal
-        </button>
-        <button id="btnMuteBacking" class="py-2 px-2 rounded-xl bg-[#0D101A] border border-[#232A3E] text-[11px] font-bold text-slate-300 transition">
-          🔇 Mute Music
-        </button>
-      </div>
-    </section>
-
-    <!-- 3. BACKING TRACK / KARAOKE & POCKET MIXING -->
-    <section class="bg-[#141824] border border-[#232A3E] rounded-2xl p-3.5 shadow-xl">
-      <div class="flex items-center justify-between gap-2 mb-2.5">
-        <div>
-          <h2 class="text-sm font-bold text-white flex items-center gap-1.5">
-            <span class="text-cyan-400">3.</span> Backing Track & Pocket Mix <span class="text-xs font-normal text-slate-400">(కరోకే & సింక్)</span>
-          </h2>
-          <div id="backingFileName" class="text-[11px] text-cyan-300/90 truncate max-w-[220px] sm:max-w-md">
-            No backing track loaded (Optional)
-          </div>
-        </div>
-        <button id="btnLoadBacking" class="px-3 py-2 rounded-xl bg-[#0D101A] border border-cyan-400/50 text-cyan-300 text-xs font-bold hover:bg-cyan-950/30 active:scale-95 transition">
-          🎵 Load Karaoke
-        </button>
-        <input type="file" id="fileBacking" accept="audio/*" class="hidden" />
-      </div>
-
-      <div class="space-y-3">
-        <!-- Backing Volume -->
-        <div>
-          <div class="flex justify-between text-xs mb-1">
-            <span class="font-semibold text-slate-200">Backing Volume (మ్యూజిక్ వాల్యూమ్)</span>
-            <span id="valBackingVol" class="font-mono text-cyan-400">-4.0 dB</span>
-          </div>
-          <input type="range" id="rngBackingVol" min="-24" max="6" step="0.5" value="-4" />
-        </div>
-
-        <!-- Pocket Mixing (2500Hz Cut) -->
-        <div class="bg-[#0D101A] border border-[#232A3E] rounded-xl p-2.5 space-y-2">
-          <div class="flex items-center justify-between">
-            <div>
-              <div class="text-xs font-bold text-white">Pocket Mixing (వాయిస్ కోసం మ్యూజిక్ స్పేస్)</div>
-              <div class="text-[10px] text-slate-400">Carves 2500 Hz in backing so vocal sits inside movie mix</div>
-            </div>
-            <label class="studio-switch">
-              <input type="checkbox" id="chkPocketMix" checked />
-              <span class="studio-slider"></span>
-            </label>
-          </div>
-          <div>
-            <div class="flex justify-between text-[11px] mb-1">
-              <span class="text-slate-300">Pocket Depth (2500Hz Cut)</span>
-              <span id="valPocketDepth" class="font-mono text-cyan-400">-2.5 dB</span>
-            </div>
-            <input type="range" id="rngPocketDepth" min="-6" max="0" step="0.5" value="-2.5" />
-          </div>
-        </div>
-
-        <!-- Latency Sync Control -->
-        <div class="bg-[#0D101A] border border-[#232A3E] rounded-xl p-2.5">
-          <div class="flex items-center justify-between text-xs mb-1.5">
-            <span class="font-bold text-white">Latency Sync (వాయిస్ & బీట్ సింక్)</span>
-            <span id="valLatency" class="font-mono text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded">0 ms</span>
-          </div>
-          <div class="flex items-center gap-2">
-            <button id="btnLatMinus" class="px-2.5 py-1.5 rounded-lg bg-[#141824] border border-[#232A3E] text-xs font-bold text-slate-200 active:scale-95">-10ms</button>
-            <input type="range" id="rngLatency" class="gold-slider" min="-300" max="300" step="5" value="0" />
-            <button id="btnLatPlus" class="px-2.5 py-1.5 rounded-lg bg-[#141824] border border-[#232A3E] text-xs font-bold text-slate-200 active:scale-95">+10ms</button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. ONE-TAP CINEMA STUDIO PRESETS -->
-    <section class="bg-[#141824] border border-[#232A3E] rounded-2xl p-3.5 shadow-xl">
-      <div class="flex items-center justify-between gap-2 mb-2.5">
-        <h2 class="text-sm font-bold text-white flex items-center gap-1.5">
-          <span class="text-amber-400">4.</span> One-Tap Cinema Presets <span class="text-xs font-normal text-slate-400">(ప్రీసెట్స్)</span>
-        </h2>
-        <button id="btnSavePreset" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold active:scale-95 transition">
-          💾 Save My Preset
-        </button>
-      </div>
-
-      <div id="presetsGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2">
-        <button class="preset-btn text-left p-2.5 rounded-xl bg-[#0D101A] border border-cyan-400 ring-1 ring-cyan-400/40 transition" data-preset="starmaker_ultra">
-          <div class="text-xs font-bold text-white">🌟 StarMaker++ Rich</div>
-          <div class="text-[10px] text-slate-400">Tube Sheen • Doubler • Hall</div>
-        </button>
-        <button class="preset-btn text-left p-2.5 rounded-xl bg-[#0D101A] border border-[#232A3E] transition" data-preset="cinema_melody">
-          <div class="text-xs font-bold text-white">🎬 Cinema Melody</div>
-          <div class="text-[10px] text-slate-400">సినిమా మెలోడీ • Lush Echo</div>
-        </button>
-        <button class="preset-btn text-left p-2.5 rounded-xl bg-[#0D101A] border border-[#232A3E] transition" data-preset="folk_mass">
-          <div class="text-xs font-bold text-white">🔥 Folk / Mass</div>
-          <div class="text-[10px] text-slate-400">ఫోక్ / మాస్ • Punchy 5.5:1</div>
-        </button>
-        <button class="preset-btn text-left p-2.5 rounded-xl bg-[#0D101A] border border-[#232A3E] transition" data-preset="unplugged">
-          <div class="text-xs font-bold text-white">🎙️ Unplugged Soft</div>
-          <div class="text-[10px] text-slate-400">సాఫ్ట్ స్టూడియో • Natural</div>
-        </button>
-        <button class="preset-btn text-left p-2.5 rounded-xl bg-[#0D101A] border border-[#232A3E] transition" data-preset="dry_raw">
-          <div class="text-xs font-bold text-white">🔇 Dry Raw</div>
-          <div class="text-[10px] text-slate-400">ఎఫెక్ట్స్ లేకుండా (Compare)</div>
-        </button>
-      </div>
-    </section>
-
-    <!-- 5. COMPLETE REAL-TIME & OFFLINE VOCAL DSP RACK (ACCORDION CARDS) -->
-    <section class="space-y-2.5">
-      <div class="flex items-center justify-between px-1">
-        <h2 class="text-sm font-bold text-white flex items-center gap-1.5">
-          <span class="text-cyan-400">5.</span> Studio Vocal DSP Rack <span class="text-xs font-normal text-slate-400">(లైవ్ & ఆఫ్‌లైన్ FX)</span>
-        </h2>
-        <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">32-BIT FLOAT</span>
-      </div>
-
-      <!-- 5A. Noise Gate + Analog Tube Warmth -->
-      <details open class="bg-[#141824] border border-[#232A3E] rounded-2xl overflow-hidden">
-        <summary class="px-3.5 py-3 flex items-center justify-between bg-[#181D2C]">
-          <div class="flex items-center gap-2">
-            <span class="text-sm font-bold text-white">🧹 Noise Gate & 🔥 Analog Tube Warmth</span>
-            <span id="gateIndicator" class="w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]" title="Gate Open/Closed"></span>
-          </div>
-          <span class="chevron text-slate-400 text-xs">▼</span>
-        </summary>
-        <div class="p-3.5 space-y-3 border-t border-[#232A3E]">
-          <div class="flex items-center justify-between bg-[#0D101A] p-2.5 rounded-xl border border-[#232A3E]">
-            <div>
-              <div class="text-xs font-bold text-white">Noise Gate & Breath Cleaner</div>
-              <div class="text-[10px] text-slate-400">పాడని సమయంలో నాయిస్ ఆపుతుంది</div>
-            </div>
-            <label class="studio-switch">
-              <input type="checkbox" id="chkGate" checked />
-              <span class="studio-slider"></span>
-            </label>
-          </div>
-          <div>
-            <div class="flex justify-between text-xs mb-1">
-              <span class="text-slate-200">Gate Threshold</span>
-              <span id="valGateThresh" class="font-mono text-cyan-400">-42 dB</span>
-            </div>
-            <input type="range" id="fxGateThresh" min="-60" max="-20" step="1" value="-42" />
-          </div>
-          <div>
-            <div class="flex justify-between text-xs mb-1">
-              <span class="text-slate-200">Analog Tube Warmth (Richness Exciter)</span>
-              <span id="valWarmth" class="font-mono text-amber-400">40%</span>
-            </div>
-            <input type="range" id="fxWarmth" class="gold-slider" min="0" max="100" step="1" value="40" />
-          </div>
-        </div>
-      </details>
-
-      <!-- 5B. 4-Band Cinema Vocal EQ + De-Esser -->
-      <details open class="bg-[#141824] border border-[#232A3E] rounded-2xl overflow-hidden">
-        <summary class="px-3.5 py-3 flex items-center justify-between bg-[#181D2C]">
-          <span class="text-sm font-bold text-white">🎛️ 4-Band Cinema EQ & De-Esser ('స, శ, ష')</span>
-          <span class="chevron text-slate-400 text-xs">▼</span>
-        </summary>
-        <div class="p-3.5 grid grid-cols-1 sm:grid-cols-2 gap-3 border-t border-[#232A3E]">
-          <div>
-            <div class="flex justify-between text-xs mb-1">
-              <span>Low Cut (High-Pass)</span>
-              <span id="valHpf" class="font-mono text-cyan-400">90 Hz</span>
-            </div>
-            <input type="range" id="fxHpf" min="60" max="180" step="5" value="90" />
-          </div>
-          <div>
-            <div class="flex justify-between text-xs mb-1">
-              <span>Warmth (Low-Mid @ 220Hz)</span>
-              <span id="valEqWarm" class="font-mono text-cyan-400">+1.5 dB</span>
-            </div>
-            <input type="range" id="fxEqWarm" min="-6" max="6" step="0.5" value="1.5" />
-          </div>
-          <div>
-            <div class="flex justify-between text-xs mb-1">
-              <span>Presence (Mid @ 2800Hz)</span>
-              <span id="valEqPres" class="font-mono text-cyan-400">+2.5 dB</span>
-            </div>
-            <input type="range" id="fxEqPres" min="-6" max="6" step="0.5" value="2.5" />
-          </div>
-          <div>
-            <div class="flex justify-between text-xs mb-1">
-              <span>Cinema Air (High @ 10kHz)</span>
-              <span id="valEqAir" class="font-mono text-cyan-400">+3.5 dB</span>
-            </div>
-            <input type="range" id="fxEqAir" min="-6" max="8" step="0.5" value="3.5" />
-          </div>
-          <div>
-            <div class="flex justify-between text-xs mb-1">
-              <span>De-Esser Amount ('స, శ, ష')</span>
-              <span id="valDeessAmt" class="font-mono text-amber-400">40%</span>
-            </div>
-            <input type="range" id="fxDeessAmt" class="gold-slider" min="0" max="100" step="5" value="40" />
-          </div>
-          <div>
-            <div class="flex justify-between text-xs mb-1">
-              <span>De-Esser Frequency</span>
-              <span id="valDeessFreq" class="font-mono text-amber-400">6500 Hz</span>
-            </div>
-            <input type="range" id="fxDeessFreq" class="gold-slider" min="5500" max="8500" step="100" value="6500" />
-          </div>
-        </div>
-      </details>
-
-      <!-- 5C. Studio Vocal Compressor + Live GR Meter -->
-      <details open class="bg-[#141824] border border-[#232A3E] rounded-2xl overflow-hidden">
-        <summary class="px-3.5 py-3 flex items-center justify-between bg-[#181D2C]">
-          <span class="text-sm font-bold text-white">⚡ Studio Vocal Compressor (పవర్ & బ్యాలెన్స్)</span>
-          <span class="chevron text-slate-400 text-xs">▼</span>
-        </summary>
-        <div class="p-3.5 space-y-3 border-t border-[#232A3E]">
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <div>
-              <div class="flex justify-between text-xs mb-1">
-                <span>Threshold</span>
-                <span id="valCompThresh" class="font-mono text-cyan-400">-18 dB</span>
-              </div>
-              <input type="range" id="fxCompThresh" min="-40" max="0" step="1" value="-18" />
-            </div>
-            <div>
-              <div class="flex justify-between text-xs mb-1">
-                <span>Ratio</span>
-                <span id="valCompRatio" class="font-mono text-cyan-400">4.0:1</span>
-              </div>
-              <input type="range" id="fxCompRatio" min="1" max="12" step="0.5" value="4" />
-            </div>
-            <div>
-              <div class="flex justify-between text-xs mb-1">
-                <span>Makeup Gain</span>
-                <span id="valCompGain" class="font-mono text-cyan-400">+3.0 dB</span>
-              </div>
-              <input type="range" id="fxCompGain" min="0" max="12" step="0.5" value="3" />
-            </div>
-          </div>
-          <!-- Live Gain Reduction Meter -->
-          <div class="bg-[#0D101A] p-2 rounded-xl border border-[#232A3E] flex items-center gap-2.5">
-            <span class="text-[10px] font-bold text-amber-400 w-8">GR</span>
-            <div class="flex-1 h-2.5 bg-[#1A2033] rounded-full overflow-hidden">
-              <div id="grBar" class="h-full w-0 bg-gradient-to-r from-amber-400 to-red-500 transition-[width] duration-75"></div>
-            </div>
-            <span id="valGr" class="text-[11px] font-mono text-amber-300 w-14 text-right">0.0 dB</span>
-          </div>
-        </div>
-      </details>
-
-      <!-- 5D. Stereo Vocal Doubler + Cinema Hall Reverb + Ping-Pong Echo -->
-      <details open class="bg-[#141824] border border-[#232A3E] rounded-2xl overflow-hidden">
-        <summary class="px-3.5 py-3 flex items-center justify-between bg-[#181D2C]">
-          <span class="text-sm font-bold text-white">🌌 Doubler, Cinema Hall Reverb & Ping-Pong Echo</span>
-          <span class="chevron text-slate-400 text-xs">▼</span>
-        </summary>
-        <div class="p-3.5 space-y-4 border-t border-[#232A3E]">
-          <!-- Doubler -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pb-3 border-b border-[#232A3E]/70">
-            <div>
-              <div class="flex justify-between text-xs mb-1">
-                <span>Stereo Doubler Mix (వైడ్ రిచ్‌నెస్)</span>
-                <span id="valDoublerMix" class="font-mono text-amber-400">30%</span>
-              </div>
-              <input type="range" id="fxDoublerMix" class="gold-slider" min="0" max="100" step="1" value="30" />
-            </div>
-            <div>
-              <div class="flex justify-between text-xs mb-1">
-                <span>Doubler Spread / Detune</span>
-                <span id="valDoublerSpread" class="font-mono text-amber-400">16 ms</span>
-              </div>
-              <input type="range" id="fxDoublerSpread" class="gold-slider" min="5" max="28" step="1" value="16" />
-            </div>
-          </div>
-
-          <!-- Cinema Hall Reverb -->
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pb-3 border-b border-[#232A3E]/70">
-            <div>
-              <div class="flex justify-between text-xs mb-1">
-                <span>Cinema Hall Reverb Mix</span>
-                <span id="valRevMix" class="font-mono text-cyan-400">22%</span>
-              </div>
-              <input type="range" id="fxRevMix" min="0" max="60" step="1" value="22" />
-            </div>
-            <div>
-              <div class="flex justify-between text-xs mb-1">
-                <span>Hall Size / Decay</span>
-                <span id="valRevDecay" class="font-mono text-cyan-400">2.4 s</span>
-              </div>
-              <input type="range" id="fxRevDecay" min="0.5" max="4.5" step="0.1" value="2.4" />
-            </div>
-            <div>
-              <div class="flex justify-between text-xs mb-1">
-                <span>Reverb Tone / Damping</span>
-                <span id="valRevTone" class="font-mono text-cyan-400">6500 Hz</span>
-              </div>
-              <input type="range" id="fxRevTone" min="1500" max="12000" step="100" value="6500" />
-            </div>
-          </div>
-
-          <!-- Ping-Pong Echo -->
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <div>
-              <div class="flex justify-between text-xs mb-1">
-                <span>Ping-Pong Echo Mix</span>
-                <span id="valDelMix" class="font-mono text-cyan-400">10%</span>
-              </div>
-              <input type="range" id="fxDelMix" min="0" max="50" step="1" value="10" />
-            </div>
-            <div>
-              <div class="flex justify-between text-xs mb-1">
-                <span>Delay Time</span>
-                <span id="valDelTime" class="font-mono text-cyan-400">280 ms</span>
-              </div>
-              <input type="range" id="fxDelTime" min="100" max="600" step="10" value="280" />
-            </div>
-            <div>
-              <div class="flex justify-between text-xs mb-1">
-                <span>Echo Feedback</span>
-                <span id="valDelFb" class="font-mono text-cyan-400">26%</span>
-              </div>
-              <input type="range" id="fxDelFb" min="0" max="65" step="1" value="26" />
-            </div>
-          </div>
-        </div>
-      </details>
-
-      <!-- 5E. Master Mix & Studio Mastering -->
-      <details open class="bg-[#141824] border border-[#232A3E] rounded-2xl overflow-hidden">
-        <summary class="px-3.5 py-3 flex items-center justify-between bg-[#181D2C]">
-          <span class="text-sm font-bold text-white">🏆 Master Mix & Studio Mastering</span>
-          <span class="chevron text-slate-400 text-xs">▼</span>
-        </summary>
-        <div class="p-3.5 grid grid-cols-1 sm:grid-cols-2 gap-3 border-t border-[#232A3E]">
-          <div>
-            <div class="flex justify-between text-xs mb-1">
-              <span>Vocal Volume (వోకల్ వాల్యూమ్)</span>
-              <span id="valVocalVol" class="font-mono text-amber-400">0.0 dB</span>
-            </div>
-            <input type="range" id="fxVocalVol" class="gold-slider" min="-12" max="12" step="0.5" value="0" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-200 mb-1">Mastering Mode (మాస్టరింగ్)</label>
-            <select id="selMasterMode" class="w-full bg-[#0D101A] border border-[#232A3E] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-400">
-              <option value="clarity">✨ Clarity (Crisp Studio Polish + Limiter)</option>
-              <option value="cinema_warm">🎬 Cinema Warm (Deep Richness + Limiter)</option>
-              <option value="loud_punch">🔥 Loud Punch (Commercial Master + Limiter)</option>
-              <option value="off">Off (Brickwall Limiter Only)</option>
-            </select>
-          </div>
-        </div>
-      </details>
-    </section>
-
-    <!-- 6. LOSSLESS 16-BIT STEREO WAV EXPORT -->
-    <section class="bg-[#141824] border border-[#232A3E] rounded-2xl p-3.5 shadow-xl">
-      <div class="flex items-center justify-between mb-2.5">
-        <div>
-          <h2 class="text-sm font-bold text-white flex items-center gap-1.5">
-            <span class="text-emerald-400">6.</span> Lossless 16-Bit Stereo WAV Export
-          </h2>
-          <p class="text-[11px] text-slate-400">OfflineAudioContext స్టూడియో రెండరింగ్ (Zero Quality Loss)</p>
-        </div>
-      </div>
-
-      <div id="exportProgressWrap" class="hidden mb-3">
-        <div class="flex justify-between text-[11px] text-cyan-300 mb-1">
-          <span id="exportProgressText">Rendering Studio WAV...</span>
-          <span id="exportProgressPct">50%</span>
-        </div>
-        <div class="w-full h-2 bg-[#0D101A] rounded-full overflow-hidden">
-          <div id="exportProgressBar" class="h-full w-1/2 bg-gradient-to-r from-cyan-400 to-emerald-400 transition-all duration-300"></div>
-        </div>
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-        <button id="btnExportMix" class="py-3 px-4 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-500 text-white text-xs font-extrabold shadow-lg active:scale-95 transition">
-          💿 Export Full Song Mix (WAV)
-        </button>
-        <button id="btnExportVocal" class="py-3 px-4 rounded-xl bg-[#0D101A] border border-emerald-500/50 text-emerald-300 text-xs font-extrabold hover:bg-emerald-950/30 active:scale-95 transition">
-          🎤 Export Processed Vocal Only (WAV)
-        </button>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- ==================== STICKY BOTTOM TRANSPORT DOCK ==================== -->
-  <footer class="fixed bottom-0 inset-x-0 z-40 bg-[#0B0D14]/95 backdrop-blur-lg border-t border-[#232A3E] px-3 py-2.5">
-    <div class="max-w-3xl mx-auto flex items-center justify-between gap-2">
-      <!-- Rewind -->
-      <button id="btnRewind" class="w-11 h-11 rounded-xl bg-[#141824] border border-[#232A3E] text-slate-200 flex items-center justify-center text-base active:scale-95 transition" title="Rewind">
-        ⏮️
-      </button>
-
-      <!-- Record / Stop -->
-      <button id="btnRecord" class="flex-1 h-11 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs sm:text-sm font-extrabold flex items-center justify-center gap-1.5 shadow-lg active:scale-95 transition">
-        <span>⏺️</span> <span id="lblRecord">Record (రికార్డ్)</span>
-      </button>
-
-      <!-- Play / Pause -->
-      <button id="btnPlay" class="flex-1 h-11 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-white text-xs sm:text-sm font-extrabold flex items-center justify-center gap-1.5 shadow-lg active:scale-95 transition">
-        <span id="icoPlay">▶️</span> <span id="lblPlay">Play</span>
-      </button>
-
-      <!-- A/B FX Bypass Compare -->
-      <button id="btnFxBypass" class="px-3 h-11 rounded-xl bg-amber-500/20 border border-amber-400 text-amber-300 text-[11px] font-extrabold flex flex-col items-center justify-center leading-tight active:scale-95 transition">
-        <span id="lblFxState">FX ON</span>
-        <span class="text-[9px] opacity-80">A/B</span>
-      </button>
-
-      <!-- Timecode -->
-      <div class="hidden sm:flex flex-col items-end font-mono text-[11px] text-cyan-300 min-w-[74px]">
-        <span id="timeCurrent">00:00</span>
-        <span id="timeTotal" class="text-slate-500">00:00</span>
-      </div>
-    </div>
-  </footer>
-
-  <!-- ==================== VIVO V29 PRO + FIFINE SETUP GUIDE MODAL ==================== -->
-  <div id="guideModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-[#141824] border border-amber-400/40 rounded-2xl max-w-md w-full p-5 shadow-2xl space-y-3">
-      <div class="flex items-center justify-between border-b border-[#232A3E] pb-2.5">
-        <h3 class="text-base font-extrabold text-amber-400">📖 Vivo V29 Pro + Fifine Setup Guide</h3>
-        <button id="btnCloseGuide" class="text-slate-400 hover:text-white text-lg font-bold px-2">✕</button>
-      </div>
-      <ul class="space-y-2.5 text-xs text-slate-200 leading-relaxed">
-        <li class="flex gap-2">
-          <span class="text-cyan-400 font-bold">1.</span>
-          <span><strong>Vivo OTG ON చేయండి:</strong> Settings → Bluetooth & devices → <strong>OTG ON</strong> చేయండి. అప్పుడే Fifine USB-C మైక్ కనెక్ట్ అవుతుంది.</span>
-        </li>
-        <li class="flex gap-2">
-          <span class="text-cyan-400 font-bold">2.</span>
-          <span><strong>Fifine Gain 50%:</strong> మైక్ మీద ఉన్న Gain నాబ్‌ను సగం (50%) వద్ద ఉంచండి. CLIP లైట్ రెడ్ అవ్వకుండా చూసుకోండి.</span>
-        </li>
-        <li class="flex gap-2">
-          <span class="text-cyan-400 font-bold">3.</span>
-          <span><strong>Zero-Lag హెడ్‌ఫోన్స్:</strong> వైర్డ్ హెడ్‌ఫోన్స్‌ను ఫోన్‌కు కాకుండా నేరుగా <strong>Fifine మైక్ 3.5mm జాక్‌లో</strong> పెట్టండి.</span>
-        </li>
-        <li class="flex gap-2">
-          <span class="text-cyan-400 font-bold">4.</span>
-          <span><strong>దూరం & Pop Filter:</strong> మైక్‌కు 4–6 అంగుళాల దూరంలో పాప్ ఫిల్టర్ వేసి పాడండి.</span>
-        </li>
-        <li class="flex gap-2">
-          <span class="text-cyan-400 font-bold">5.</span>
-          <span><strong>ఫ్యాన్ / ఏసీ ఆఫ్:</strong> రికార్డింగ్ సమయంలో ఫ్యాన్, ఏసీ ఆఫ్ చేస్తే అచ్చం స్టూడియో క్లారిటీ వస్తుంది.</span>
-        </li>
-      </ul>
-      <button id="btnCloseGuideBottom" class="w-full py-2.5 rounded-xl bg-amber-500 text-slate-950 font-extrabold text-xs">
-        అర్థమైంది / Got It
-      </button>
     </div>
   </div>
+  <div class="clip-pill" id="clipBadge">CLIP</div>
+</header>
 
-  <!-- ==================== CORE WEB AUDIO ENGINE & UI LOGIC ==================== -->
-  <script>
-    (() => {
-      'use strict';
+<!-- 3 Separate Navigation Tabs -->
+<nav class="main-tabs">
+  <button class="tab-btn active" data-tab="tabRecord">🎙️ Record & Play</button>
+  <button class="tab-btn" data-tab="tabEffects">✨ Effects</button>
+  <button class="tab-btn" data-tab="tabSettings">⚙️ Settings</button>
+</nav>
 
-      // ---------- DOM Helper ----------
-      const $ = (id) => document.getElementById(id);
+<main class="container">
 
-      // ---------- Global Audio State ----------
-      let audioCtx = null;
-      let micStream = null;
-      let micSource = null;
-      let micGainNode = null;
-      let inputAnalyser = null;
-      let monitorGainNode = null;
-      let recorderNode = null;
-      let silentSinkNode = null;
+  <!-- ================= TAB 1: RECORD & PLAY ================= -->
+  <section id="tabRecord" class="tab-panel active">
 
-      // Audio Buffers
-      let backingBuffer = null;
-      let vocalBuffer = null;
+    <!-- Live Input Meter -->
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title">🎚️ Live Input Meter (మైక్ సిగ్నల్)</div>
+        <button class="btn btn-cyan" id="btnQuickMic" style="padding:6px 10px;font-size:11.5px;">🔌 Test Mic</button>
+      </div>
+      <div class="meter-wrap">
+        <div class="meter-top">
+          <span>LIVE LEVEL (RMS + PEAK)</span>
+          <span id="meterDb">-∞ dB</span>
+        </div>
+        <div class="meter-bar-bg">
+          <div class="meter-bar-fill" id="meterFill"></div>
+          <div class="meter-peak" id="meterPeak"></div>
+        </div>
+      </div>
+    </div>
 
-      // PCM Capture State
-      let isRecording = false;
-      let pcmChunks = [];
-      let pcmTotalLength = 0;
-      let liveWaveRing = new Float32Array(256);
+    <!-- Studio Timeline & Dual Waveform -->
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title">🎬 Studio Timeline (రికార్డింగ్)</div>
+        <div class="btn-row">
+          <button class="btn" id="btnUploadVocal" style="padding:6px 9px;font-size:11.5px;">📁 Vocal</button>
+          <button class="btn btn-red" id="btnClearVocal" style="padding:6px 9px;font-size:11.5px;">🗑️ Clear</button>
+        </div>
+      </div>
 
-      // Playback State
-      let isPlaying = false;
-      let playStartTime = 0;
-      let playOffset = 0;
-      let activeBackingSrc = null;
-      let activeVocalSrc = null;
+      <div class="wave-box" id="waveBox">
+        <canvas id="waveCanvas"></canvas>
+        <div class="wave-badges">
+          <div style="display:flex;gap:5px;">
+            <span class="badge badge-cyan">Cyan: Karaoke</span>
+            <span class="badge badge-gold">Gold: Vocal</span>
+          </div>
+          <span class="badge" id="vocalDurBadge">Vocal: 00:00</span>
+        </div>
+      </div>
 
-      // Live DSP Graph References
-      let liveMasterBus = null;
-      let liveVocalChain = null;
-      let liveBackingPocketEq = null;
-      let liveBackingGain = null;
+      <div class="time-row">
+        <span id="curTimeLabel">00:00.0</span>
+        <span style="font-size:11px;color:#64748b;">Tap waveform to seek (నొక్కితే అక్కడి నుండి ప్లే)</span>
+        <span id="totTimeLabel">00:00.0</span>
+      </div>
 
-      // Track Controls
-      let isSoloVocal = false;
-      let isMuteBacking = false;
-      let isFxBypassed = false;
+      <div class="btn-grid-3" style="margin-bottom:10px;">
+        <button class="btn btn-active-gold" id="btnCountToggle">⏱️ 3-2-1: ON</button>
+        <button class="btn" id="btnSoloVocal">🎤 Solo Vocal</button>
+        <button class="btn" id="btnMuteMusic">🔇 Mute Music</button>
+      </div>
 
-      // Reverb IR Cache
-      let cachedReverbDecay = -1;
+      <div class="btn-grid-2">
+        <button class="btn btn-cyan" id="btnLoadKaraoke">🎵 Load Karaoke / Beat</button>
+        <button class="btn btn-gold" id="btnAutoBoost">⚡ Auto-Boost Vocal</button>
+      </div>
+      <div id="karaokeName" style="font-size:11.5px;color:var(--muted);margin-top:8px;text-align:center;">
+        No karaoke loaded (పాట లేకుండా కూడా నేరుగా పాడవచ్చు)
+      </div>
+    </div>
 
-      // ---------- Master DSP Parameters ----------
-      const params = {
-        // Backing & Sync
-        backingVolDb: -4.0,
-        pocketMixOn: true,
-        pocketDepthDb: -2.5,
-        latencyMs: 0,
-        // Gate & Warmth
-        gateOn: true,
-        gateThreshDb: -42,
-        warmth: 40,
-        // 4-Band EQ + De-Esser
-        hpfHz: 90,
-        eqWarmDb: 1.5,
-        eqPresDb: 2.5,
-        eqAirDb: 3.5,
-        deessAmt: 40,
-        deessFreq: 6500,
-        // Compressor
-        compThreshDb: -18,
-        compRatio: 4.0,
-        compGainDb: 3.0,
-        // Doubler
-        doublerMix: 30,
-        doublerSpreadMs: 16,
-        // Cinema Hall Reverb
-        revMix: 22,
-        revDecay: 2.4,
-        revToneHz: 6500,
-        // Ping-Pong Echo
-        delMix: 10,
-        delTimeMs: 280,
-        delFb: 26,
-        // Master
-        vocalVolDb: 0.0,
-        masterMode: 'clarity'
-      };
+    <!-- Quick Preset Indicator + Tip -->
+    <div class="card" style="padding:12px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+        <div>
+          <div style="font-size:12px;color:var(--muted);">Active Cinema Effect (ప్రస్తుత ఎఫెక్ట్)</div>
+          <div id="activePresetBanner" style="font-size:14px;font-weight:800;color:var(--cyan);margin-top:2px;">🌟 StarMaker++ Ultra Rich</div>
+        </div>
+        <button class="btn" onclick="switchTab('tabEffects')">✨ Change FX</button>
+      </div>
+      <div style="font-size:11px;color:var(--muted);margin-top:8px;line-height:1.45;border-top:1px solid var(--border);padding-top:8px;">
+        💡 <strong>Playback Tip:</strong> Fifine USB-C మైక్ కనెక్ట్ అయి ఉన్నప్పుడు హెడ్‌ఫోన్స్‌ను మైక్ 3.5mm జాక్‌లో పెట్టి వినండి — లేదా ఫోన్ స్పీకర్‌లో వినాలంటే Stop నొక్కాక మైక్ కేబుల్ తీసి Play నొక్కండి.
+      </div>
+    </div>
 
-      // ---------- Built-in One-Tap Presets ----------
-      const PRESETS = {
-        starmaker_ultra: {
-          gateOn: true, gateThreshDb: -42, warmth: 42,
-          hpfHz: 90, eqWarmDb: 1.5, eqPresDb: 2.5, eqAirDb: 3.5,
-          deessAmt: 40, deessFreq: 6500,
-          compThreshDb: -18, compRatio: 4.0, compGainDb: 3.0,
-          doublerMix: 30, doublerSpreadMs: 16,
-          revMix: 22, revDecay: 2.4, revToneHz: 6500,
-          delMix: 10, delTimeMs: 280, delFb: 26,
-          masterMode: 'clarity'
-        },
-        cinema_melody: {
-          gateOn: true, gateThreshDb: -44, warmth: 48,
-          hpfHz: 85, eqWarmDb: 2.0, eqPresDb: 2.0, eqAirDb: 4.0,
-          deessAmt: 45, deessFreq: 6800,
-          compThreshDb: -16, compRatio: 3.5, compGainDb: 2.5,
-          doublerMix: 35, doublerSpreadMs: 19,
-          revMix: 28, revDecay: 3.2, revToneHz: 6000,
-          delMix: 14, delTimeMs: 360, delFb: 32,
-          masterMode: 'cinema_warm'
-        },
-        folk_mass: {
-          gateOn: true, gateThreshDb: -38, warmth: 55,
-          hpfHz: 110, eqWarmDb: 0.5, eqPresDb: 4.0, eqAirDb: 3.0,
-          deessAmt: 35, deessFreq: 6400,
-          compThreshDb: -22, compRatio: 5.5, compGainDb: 5.0,
-          doublerMix: 20, doublerSpreadMs: 12,
-          revMix: 14, revDecay: 1.3, revToneHz: 5200,
-          delMix: 10, delTimeMs: 160, delFb: 20,
-          masterMode: 'loud_punch'
-        },
-        unplugged: {
-          gateOn: true, gateThreshDb: -48, warmth: 22,
-          hpfHz: 80, eqWarmDb: 1.0, eqPresDb: 1.5, eqAirDb: 2.0,
-          deessAmt: 25, deessFreq: 6800,
-          compThreshDb: -14, compRatio: 2.5, compGainDb: 1.5,
-          doublerMix: 8, doublerSpreadMs: 12,
-          revMix: 12, revDecay: 1.1, revToneHz: 5500,
-          delMix: 4, delTimeMs: 240, delFb: 12,
-          masterMode: 'clarity'
-        },
-        dry_raw: {
-          gateOn: false, gateThreshDb: -60, warmth: 0,
-          hpfHz: 60, eqWarmDb: 0, eqPresDb: 0, eqAirDb: 0,
-          deessAmt: 0, deessFreq: 6500,
-          compThreshDb: 0, compRatio: 1.0, compGainDb: 0,
-          doublerMix: 0, doublerSpreadMs: 10,
-          revMix: 0, revDecay: 1.0, revToneHz: 8000,
-          delMix: 0, delTimeMs: 250, delFb: 0,
-          masterMode: 'off'
-        }
-      };
+  </section>
 
-      // ---------- Utility Functions ----------
-      const dbToGain = (db) => Math.pow(10, db / 20);
-      const formatTime = (s) => {
-        if (!isFinite(s) || s < 0) s = 0;
-        const m = Math.floor(s / 60);
-        const sec = Math.floor(s % 60);
-        return `${String(m).padStart(2, '0')}:${String(sec).padStart(2, '0')}`;
-      };
+  <!-- ================= TAB 2: EFFECTS ================= -->
+  <section id="tabEffects" class="tab-panel">
 
-      function showToast(msg) {
-        const t = $('toast');
-        t.textContent = msg;
-        t.classList.add('show');
-        clearTimeout(t._tid);
-        t._tid = setTimeout(() => t.classList.remove('show'), 3200);
+    <!-- Mini Player for Live FX Tweaking -->
+    <div class="mini-player">
+      <button class="btn btn-cyan" id="btnMiniPlay" style="width:44px;height:40px;padding:0;font-size:16px;">▶️</button>
+      <div class="mini-progress-wrap">
+        <div class="mini-time">
+          <span>Live FX Audition (వింటూనే మార్చండి)</span>
+          <span id="miniTime">00:00 / 00:00</span>
+        </div>
+        <input type="range" id="miniSeek" min="0" max="100" value="0" step="0.1">
+      </div>
+      <button class="btn" id="btnMiniFx" style="padding:8px 10px;font-size:11px;border-color:var(--gold);color:var(--gold);">FX ON</button>
+    </div>
+
+    <!-- One-Tap Presets -->
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title">🌟 Cinema Presets (ఒక్క ట్యాప్ ఎఫెక్ట్స్)</div>
+        <button class="btn btn-gold" id="btnSavePreset" style="padding:6px 10px;font-size:11.5px;">💾 Save Mine</button>
+      </div>
+      <div class="preset-grid" id="presetGrid">
+        <button class="preset-card active" data-preset="starmaker">
+          <strong>🌟 StarMaker++ Rich</strong>
+          <span>Tube Warmth • Doubler • Hall</span>
+        </button>
+        <button class="preset-card" data-preset="melody">
+          <strong>🎬 Cinema Melody</strong>
+          <span>సినిమా మెలోడీ • Lush Echo</span>
+        </button>
+        <button class="preset-card" data-preset="folk">
+          <strong>🔥 Folk / Mass</strong>
+          <span>ఫోక్ / మాస్ • Punchy Power</span>
+        </button>
+        <button class="preset-card" data-preset="unplugged">
+          <strong>🎙️ Unplugged Soft</strong>
+          <span>సాఫ్ట్ స్టూడియో • Natural Air</span>
+        </button>
+        <button class="preset-card" data-preset="dry">
+          <strong>🔇 Dry Raw</strong>
+          <span>ఎఫెక్ట్స్ లేకుండా (Compare)</span>
+        </button>
+        <button class="preset-card" data-preset="custom" id="btnLoadCustomPreset" style="display:none;">
+          <strong>⭐ My Saved Preset</strong>
+          <span>మీరు సేవ్ చేసిన సెట్టింగ్</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- FX Sub-Tabs -->
+    <div class="sub-tabs">
+      <button class="sub-tab active" data-sub="subSpace">🌌 Echo & Reverb</button>
+      <button class="sub-tab" data-sub="subTone">🎛️ Tone & EQ</button>
+      <button class="sub-tab" data-sub="subDyn">⚡ Dynamics</button>
+    </div>
+
+    <!-- Sub-Tab 1: Echo, Reverb & Doubler -->
+    <div id="subSpace" class="sub-panel active">
+      <div class="card">
+        <div class="ctrl">
+          <div class="ctrl-head"><span>Stereo Vocal Doubler (సినిమా వైడ్ రిచ్‌నెస్)</span><span class="ctrl-val gold" id="valDoublerMix">30%</span></div>
+          <input type="range" class="gold-slider" id="slDoublerMix" min="0" max="80" value="30">
+        </div>
+        <div class="ctrl">
+          <div class="ctrl-head"><span>Doubler Spread (డబ్లర్ వెడల్పు)</span><span class="ctrl-val gold" id="valDoublerSpread">16 ms</span></div>
+          <input type="range" class="gold-slider" id="slDoublerSpread" min="6" max="35" value="16">
+        </div>
+        <div class="ctrl">
+          <div class="ctrl-head"><span>Cinema Hall Reverb Mix (హాల్ ఎకో)</span><span class="ctrl-val" id="valReverbMix">24%</span></div>
+          <input type="range" id="slReverbMix" min="0" max="75" value="24">
+        </div>
+        <div class="ctrl">
+          <div class="ctrl-head"><span>Hall Size / Decay (ఎకో నిడివి)</span><span class="ctrl-val" id="valReverbDecay">2.4 s</span></div>
+          <input type="range" id="slReverbDecay" min="0.6" max="4.5" step="0.1" value="2.4">
+        </div>
+        <div class="ctrl">
+          <div class="ctrl-head"><span>Reverb Tone / Damping</span><span class="ctrl-val" id="valReverbTone">6500 Hz</span></div>
+          <input type="range" id="slReverbTone" min="1500" max="12000" step="100" value="6500">
+        </div>
+        <div class="ctrl">
+          <div class="ctrl-head"><span>Ping-Pong Echo Mix (స్టూడియో రిపీట్)</span><span class="ctrl-val" id="valEchoMix">11%</span></div>
+          <input type="range" id="slEchoMix" min="0" max="50" value="11">
+        </div>
+        <div class="ctrl">
+          <div class="ctrl-head"><span>Echo Delay Time</span><span class="ctrl-val" id="valEchoTime">280 ms</span></div>
+          <input type="range" id="slEchoTime" min="100" max="600" step="10" value="280">
+        </div>
+        <div class="ctrl">
+          <div class="ctrl-head"><span>Echo Feedback</span><span class="ctrl-val" id="valEchoFb">26%</span></div>
+          <input type="range" id="slEchoFb" min="0" max="65" value="26">
+        </div>
+      </div>
+    </div>
+
+    <!-- Sub-Tab 2: Tone, Tube & EQ -->
+    <div id="subTone" class="sub-panel">
+      <div class="card">
+        <div class="ctrl">
+          <div class="ctrl-head"><span>Analog Tube Warmth (రిచ్‌నెస్ ఎక్సైటర్)</span><span class="ctrl-val gold" id="valTube">40%</span></div>
+          <input type="range" class="gold-slider" id="slTube" min="0" max="100" value="40">
+        </div>
+        <div class="ctrl">
+          <div class="ctrl-head"><span>Low Cut / Rumble Filter (హై-పాస్)</span><span class="ctrl-val" id="valLowCut">85 Hz</span></div>
+          <input type="range" id="slLowCut" min="40" max="200" step="5" value="85">
+        </div>
+        <div class="ctrl">
+          <div class="ctrl-head"><span>Warmth (Low-Mid @ 220Hz)</span><span class="ctrl-val" id="valEqWarmth">+1.5 dB</span></div>
+          <input type="range" id="slEqWarmth" min="-6" max="8" step="0.5" value="1.5">
+        </div>
+        <div class="ctrl">
+          <div class="ctrl-head"><span>Presence (Clarity @ 2800Hz)</span><span class="ctrl-val" id="valEqPresence">+2.5 dB</span></div>
+          <input type="range" id="slEqPresence" min="-6" max="8" step="0.5" value="2.5">
+        </div>
+        <div class="ctrl">
+          <div class="ctrl-head"><span>Cinema Air / Shine (@ 10kHz)</span><span class="ctrl-val" id="valEqAir">+3.5 dB</span></div>
+          <input type="range" id="slEqAir" min="-6" max="10" step="0.5" value="3.5">
+        </div>
+        <div class="ctrl">
+          <div class="ctrl-head"><span>De-Esser ('స, శ, ష' సాఫ్ట్‌నెస్)</span><span class="ctrl-val gold" id="valDeess">35%</span></div>
+          <input type="range" class="gold-slider" id="slDeess" min="0" max="100" value="35">
+        </div>
+      </div>
+    </div>
+
+    <!-- Sub-Tab 3: Compressor, Noise Gate & Master -->
+    <div id="subDyn" class="sub-panel">
+      <div class="card">
+        <div class="toggle-row">
+          <div class="toggle-label">
+            <strong>🧹 Noise Gate (నాయిస్ గేట్)</strong>
+            <span>Default OFF (చిన్న వాయిస్ కట్ అవ్వకుండా ఆఫ్‌లో ఉంది)</span>
+          </div>
+          <label class="switch"><input type="checkbox" id="chkGate"><span class="slider-sw"></span></label>
+        </div>
+        <div class="ctrl">
+          <div class="ctrl-head"><span>Gate Threshold</span><span class="ctrl-val" id="valGateThresh">-45 dB</span></div>
+          <input type="range" id="slGateThresh" min="-65" max="-20" value="-45">
+        </div>
+        <hr style="border:none;border-top:1px solid var(--border);margin:12px 0;">
+        <div class="ctrl">
+          <div class="ctrl-head"><span>Compressor Threshold (పవర్ & బ్యాలెన్స్)</span><span class="ctrl-val" id="valCompThresh">-18 dB</span></div>
+          <input type="range" id="slCompThresh" min="-40" max="-5" value="-18">
+        </div>
+        <div class="ctrl">
+          <div class="ctrl-head"><span>Compressor Ratio</span><span class="ctrl-val" id="valCompRatio">4.0:1</span></div>
+          <input type="range" id="slCompRatio" min="1" max="12" step="0.5" value="4">
+        </div>
+        <div class="ctrl">
+          <div class="ctrl-head"><span>Makeup Gain</span><span class="ctrl-val" id="valCompGain">+3.0 dB</span></div>
+          <input type="range" id="slCompGain" min="0" max="12" step="0.5" value="3">
+        </div>
+        <div style="margin-bottom:12px;">
+          <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--muted);">
+            <span>LIVE GAIN REDUCTION (GR)</span>
+            <span id="grText">0.0 dB</span>
+          </div>
+          <div class="gr-bar-bg"><div class="gr-bar-fill" id="grFill"></div></div>
+        </div>
+        <hr style="border:none;border-top:1px solid var(--border);margin:12px 0;">
+        <div class="ctrl">
+          <div class="ctrl-head"><span>Vocal Volume (వోకల్ వాల్యూమ్)</span><span class="ctrl-val gold" id="valVocalVol">+2.0 dB</span></div>
+          <input type="range" class="gold-slider" id="slVocalVol" min="-12" max="14" step="0.5" value="2">
+        </div>
+        <div class="ctrl">
+          <div class="ctrl-head"><span>Mastering Mode (మాస్టరింగ్)</span></div>
+          <select id="selMaster">
+            <option value="clarity" selected>✨ Clarity (Crisp Cinema Studio Polish)</option>
+            <option value="warm">🎬 Warm Movie (Deep Rich Vocals)</option>
+            <option value="loud">🔥 Loud Punch (Folk / Mass Energy)</option>
+            <option value="off">⚪ Clean Limiter Only</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ================= TAB 3: SETTINGS & EXPORT ================= -->
+  <section id="tabSettings" class="tab-panel">
+
+    <!-- Hardware & Mic Setup -->
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title">🔌 USB-C Mic & Audio Setup</div>
+        <button class="btn btn-cyan" id="btnRefreshMic" style="padding:6px 10px;font-size:11.5px;">🔄 Refresh Mic</button>
+      </div>
+      <div class="ctrl">
+        <div class="ctrl-head"><span>Select Input Microphone (మైక్ ఎంచుకోండి)</span></div>
+        <select id="selMic">
+          <option value="">Default / Fifine USB-C Mic</option>
+        </select>
+      </div>
+      <div class="toggle-row">
+        <div class="toggle-label">
+          <strong>Raw Studio Mode (రా మోడ్)</strong>
+          <span>Android Echo/Noise/AGC ఫిల్టర్లు OFF చేసి రిచ్‌నెస్ పెంచుతుంది</span>
+        </div>
+        <label class="switch"><input type="checkbox" id="chkRawMode" checked><span class="slider-sw"></span></label>
+      </div>
+      <div class="toggle-row">
+        <div class="toggle-label">
+          <strong>Live FX Monitoring (లైవ్ మానిటర్)</strong>
+          <span>Fifine 3.5mm జాక్ వాడితే OFF ఉంచండి (0-lag). హెడ్‌ఫోన్స్ లేకుండా ON చేయొద్దు.</span>
+        </div>
+        <label class="switch"><input type="checkbox" id="chkMonitor"><span class="slider-sw"></span></label>
+      </div>
+      <div class="ctrl">
+        <div class="ctrl-head"><span>Mic Input Gain / Trim (మైక్ గెయిన్)</span><span class="ctrl-val" id="valMicGain">1.00x</span></div>
+        <input type="range" id="slMicGain" min="0.2" max="3.0" step="0.05" value="1.0">
+      </div>
+    </div>
+
+    <!-- Karaoke Mix & Latency Sync -->
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title">🎵 Karaoke Mix & Latency Sync</div>
+      </div>
+      <div class="ctrl">
+        <div class="ctrl-head"><span>Backing Track Volume (మ్యూజిక్ వాల్యూమ్)</span><span class="ctrl-val" id="valBackingVol">-4.5 dB</span></div>
+        <input type="range" id="slBackingVol" min="-24" max="6" step="0.5" value="-4.5">
+      </div>
+      <div class="toggle-row">
+        <div class="toggle-label">
+          <strong>Pocket Mixing (వాయిస్ కోసం మ్యూజిక్ స్పేస్)</strong>
+          <span>మ్యూజిక్‌లో 2500Hz తగ్గించి మీ గొంతు సినిమాలోలాగా కలిసేలా చేస్తుంది</span>
+        </div>
+        <label class="switch"><input type="checkbox" id="chkPocket" checked><span class="slider-sw"></span></label>
+      </div>
+      <div class="ctrl">
+        <div class="ctrl-head"><span>Pocket Depth (2500Hz Cut)</span><span class="ctrl-val" id="valPocketDepth">-2.5 dB</span></div>
+        <input type="range" id="slPocketDepth" min="-6" max="0" step="0.5" value="-2.5">
+      </div>
+      <div class="ctrl">
+        <div class="ctrl-head"><span>Latency Sync (వాయిస్ & బీట్ సింక్)</span><span class="ctrl-val gold" id="valLatency">0 ms</span></div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <button class="btn" id="btnLatMinus" style="padding:6px 10px;">-10ms</button>
+          <input type="range" class="gold-slider" id="slLatency" min="-300" max="300" step="5" value="0">
+          <button class="btn" id="btnLatPlus" style="padding:6px 10px;">+10ms</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Lossless 16-Bit Stereo WAV Export -->
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title">💾 Lossless 16-Bit Stereo WAV Export</div>
+      </div>
+      <p style="font-size:11.5px;color:var(--muted);margin-bottom:10px;">
+        OfflineAudioContext ద్వారా అన్ని Cinema FX, Doubler, Reverb, Echo & Mastering తో జీరో-లాస్ స్టూడియో WAV ఫైల్ డౌన్‌లోడ్ అవుతుంది.
+      </p>
+      <div style="display:grid;gap:8px;">
+        <button class="btn btn-green" id="btnExportFull" style="padding:12px;">💿 Export Full Song Mix (WAV)</button>
+        <button class="btn" id="btnExportVocal" style="padding:11px;">🎤 Export Processed Vocal Only (WAV)</button>
+      </div>
+    </div>
+
+    <!-- Vivo V29 Pro & Fifine Setup Checklist -->
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title">📋 Vivo V29 Pro + Fifine Setup Checklist</div>
+      </div>
+      <label class="check-item"><input type="checkbox"><span><strong>OTG ON:</strong> Vivo Settings → More connections → OTG ఆన్ చేసి మైక్ కనెక్ట్ చేయండి.</span></label>
+      <label class="check-item"><input type="checkbox"><span><strong>Bluetooth OFF & DND ON:</strong> బ్లూటూత్ ఇయర్‌బడ్స్ ఆఫ్ చేసి, కాల్స్ రాకుండా DND ఆన్ చేయండి.</span></label>
+      <label class="check-item"><input type="checkbox"><span><strong>Mic Gain 50%:</strong> Fifine మైక్ నాబ్‌ను సగం (50%) వద్ద, యాప్ Gain ను 1.00x వద్ద ఉంచండి.</span></label>
+      <label class="check-item"><input type="checkbox"><span><strong>Distance & Logo:</strong> మైక్‌కు 4–6 అంగుళాల దూరంలో, <strong>Fifine లోగో</strong> వైపు నేరుగా పాడండి.</span></label>
+      <label class="check-item"><input type="checkbox"><span><strong>Headphones:</strong> వైర్డ్ ఇయర్‌ఫోన్స్ నేరుగా Fifine 3.5mm జాక్‌లో పెట్టి పాడండి (లేదా స్పీకర్‌లో వినడానికి మైక్ కేబుల్ తీసి Play నొక్కండి).</span></label>
+    </div>
+
+  </section>
+</main>
+
+<!-- Fixed Bottom Transport Bar -->
+<div class="transport">
+  <div class="transport-inner">
+    <button class="t-btn t-rew" id="btnRewind" title="Rewind to Start">⏮</button>
+    <button class="t-btn t-rec" id="btnRecord">● Record (రికార్డ్)</button>
+    <button class="t-btn t-play" id="btnPlay">▶ Play</button>
+    <button class="t-btn t-fx" id="btnFxToggle"><span>FX ON</span><span style="font-size:9px;opacity:0.8;">A/B</span></button>
+  </div>
+</div>
+
+<!-- Hidden File Inputs -->
+<input type="file" id="fileKaraoke" class="hidden-file" accept="audio/*">
+<input type="file" id="fileVocal" class="hidden-file" accept="audio/*">
+
+<!-- Countdown Overlay -->
+<div class="countdown-overlay" id="countdownOverlay">
+  <div class="countdown-num" id="countdownNum">3</div>
+  <div style="color:#cbd5e1;font-size:15px;margin-top:8px;">Get ready to sing... (పాడటానికి సిద్ధంగా ఉండండి)</div>
+</div>
+
+<!-- Toast Notification -->
+<div class="toast" id="toast"></div>
+
+<script>
+(() => {
+  // ================= STATE & PARAMETERS =================
+  let audioCtx = null;
+  let micStream = null;
+  let micSource = null;
+  let micGainNode = null;
+  let micAnalyser = null;
+  let micMonitorChain = null;
+  let scriptRecorder = null;
+
+  let isRecording = false;
+  let isPlaying = false;
+  let fxEnabled = true;
+  let useCountdown = true;
+  let soloVocal = false;
+  let muteMusic = false;
+
+  let vocalBuffer = null;
+  let backingBuffer = null;
+  let recordedChunks = [];
+  let recordStartTime = 0;
+
+  let playOffset = 0;
+  let playStartCtxTime = 0;
+  let activeVocalSrc = null;
+  let activeBackingSrc = null;
+  let liveChain = null;
+  let activeBackingGain = null;
+  let activePocketEq = null;
+  let reverbIRCache = new Map();
+  let peakHold = 0;
+  let peakHoldTimer = 0;
+  let clipTimeout = null;
+  let animId = null;
+
+  const params = {
+    presetName: '🌟 StarMaker++ Ultra Rich',
+    doublerMix: 30,
+    doublerSpread: 16,
+    reverbMix: 24,
+    reverbDecay: 2.4,
+    reverbTone: 6500,
+    echoMix: 11,
+    echoTime: 280,
+    echoFb: 26,
+    tube: 40,
+    lowCut: 85,
+    eqWarmth: 1.5,
+    eqPresence: 2.5,
+    eqAir: 3.5,
+    deess: 35,
+    gateOn: false,
+    gateThresh: -45,
+    compThresh: -18,
+    compRatio: 4.0,
+    compGain: 3.0,
+    vocalVol: 2.0,
+    masterMode: 'clarity',
+    backingVol: -4.5,
+    pocketOn: true,
+    pocketDepth: -2.5,
+    latencyMs: 0,
+    micGain: 1.0,
+    rawMode: true,
+    monitorOn: false
+  };
+
+  const PRESETS = {
+    starmaker: {
+      presetName: '🌟 StarMaker++ Ultra Rich',
+      doublerMix: 30, doublerSpread: 16, reverbMix: 24, reverbDecay: 2.4, reverbTone: 6500,
+      echoMix: 11, echoTime: 280, echoFb: 26, tube: 40, lowCut: 85,
+      eqWarmth: 1.5, eqPresence: 2.5, eqAir: 3.5, deess: 35,
+      gateOn: false, gateThresh: -45, compThresh: -18, compRatio: 4.0, compGain: 3.0,
+      vocalVol: 2.0, masterMode: 'clarity'
+    },
+    melody: {
+      presetName: '🎬 Cinema Melody (Lush Echo)',
+      doublerMix: 36, doublerSpread: 20, reverbMix: 34, reverbDecay: 3.1, reverbTone: 5800,
+      echoMix: 16, echoTime: 360, echoFb: 32, tube: 45, lowCut: 90,
+      eqWarmth: 2.0, eqPresence: 2.0, eqAir: 4.0, deess: 40,
+      gateOn: false, gateThresh: -48, compThresh: -20, compRatio: 3.5, compGain: 3.0,
+      vocalVol: 2.0, masterMode: 'warm'
+    },
+    folk: {
+      presetName: '🔥 Folk / Mass (Punchy Power)',
+      doublerMix: 22, doublerSpread: 12, reverbMix: 16, reverbDecay: 1.6, reverbTone: 7500,
+      echoMix: 12, echoTime: 220, echoFb: 22, tube: 55, lowCut: 100,
+      eqWarmth: 1.0, eqPresence: 4.0, eqAir: 3.0, deess: 30,
+      gateOn: false, gateThresh: -42, compThresh: -22, compRatio: 5.5, compGain: 4.5,
+      vocalVol: 2.5, masterMode: 'loud'
+    },
+    unplugged: {
+      presetName: '🎙️ Unplugged Soft Studio',
+      doublerMix: 14, doublerSpread: 14, reverbMix: 20, reverbDecay: 1.9, reverbTone: 7000,
+      echoMix: 6, echoTime: 250, echoFb: 16, tube: 22, lowCut: 80,
+      eqWarmth: 1.5, eqPresence: 1.5, eqAir: 2.5, deess: 25,
+      gateOn: false, gateThresh: -50, compThresh: -16, compRatio: 3.0, compGain: 2.0,
+      vocalVol: 1.5, masterMode: 'clarity'
+    },
+    dry: {
+      presetName: '🔇 Dry Raw (No Effects)',
+      doublerMix: 0, doublerSpread: 12, reverbMix: 0, reverbDecay: 1.2, reverbTone: 6500,
+      echoMix: 0, echoTime: 250, echoFb: 0, tube: 0, lowCut: 60,
+      eqWarmth: 0, eqPresence: 0, eqAir: 0, deess: 0,
+      gateOn: false, gateThresh: -55, compThresh: -6, compRatio: 1.0, compGain: 0,
+      vocalVol: 0, masterMode: 'off'
+    }
+  };
+
+  // ================= DOM HELPERS =================
+  const $ = id => document.getElementById(id);
+  const dbToLin = db => Math.pow(10, db / 20);
+  const formatTime = sec => {
+    sec = Math.max(0, sec || 0);
+    const m = Math.floor(sec / 60);
+    const s = Math.floor(sec % 60);
+    const d = Math.floor((sec % 1) * 10);
+    return `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}.${d}`;
+  };
+  const formatShort = sec => {
+    sec = Math.max(0, sec || 0);
+    return `${String(Math.floor(sec/60)).padStart(2,'0')}:${String(Math.floor(sec%60)).padStart(2,'0')}`;
+  };
+
+  function showToast(msg) {
+    const t = $('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(t._tid);
+    t._tid = setTimeout(() => t.classList.remove('show'), 2600);
+  }
+
+  function ensureAudioCtx() {
+    if (!audioCtx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      audioCtx = new AC();
+    }
+    if (audioCtx.state === 'suspended') {
+      audioCtx.resume();
+    }
+    return audioCtx;
+  }
+
+  // ================= TAB NAVIGATION =================
+  window.switchTab = function(tabId) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === tabId));
+    if (tabId === 'tabRecord') {
+      resizeCanvas();
+      drawTimeline();
+    }
+  };
+  document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+
+  document.querySelectorAll('.sub-tab').forEach(b => {
+    b.addEventListener('click', () => {
+      document.querySelectorAll('.sub-tab').forEach(x => x.classList.toggle('active', x === b));
+      document.querySelectorAll('.sub-panel').forEach(p => p.classList.toggle('active', p.id === b.dataset.sub));
+    });
+  });
+
+  // ================= MICROPHONE MANAGEMENT =================
+  async function populateMicList() {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.enumerateDevices) return;
+    const devices = await navigator.mediaDevices.enumerateDevices();
+    const mics = devices.filter(d => d.kind === 'audioinput');
+    const sel = $('selMic');
+    const current = sel.value;
+    sel.innerHTML = '';
+    if (!mics.length) {
+      sel.innerHTML = '<option value="">Default Microphone</option>';
+      return;
+    }
+    mics.forEach((m, i) => {
+      const opt = document.createElement('option');
+      opt.value = m.deviceId;
+      opt.textContent = m.label || `Microphone ${i + 1}`;
+      sel.appendChild(opt);
+    });
+    if (current && [...sel.options].some(o => o.value === current)) sel.value = current;
+  }
+
+  async function openMicStream() {
+    const ctx = ensureAudioCtx();
+    if (micStream && micStream.active) return micStream;
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      showToast('Browser does not support microphone. Open in Chrome!');
+      throw new Error('No getUserMedia');
+    }
+    const devId = $('selMic').value;
+    const constraints = {
+      audio: {
+        deviceId: devId ? { ideal: devId } : undefined,
+        echoCancellation: !params.rawMode,
+        noiseSuppression: !params.rawMode,
+        autoGainControl: !params.rawMode,
+        channelCount: 1
       }
+    };
+    try {
+      micStream = await navigator.mediaDevices.getUserMedia(constraints);
+    } catch (e) {
+      micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    }
+    await populateMicList();
 
-      // ---------- Generate Stereo Cinema Hall Impulse Response ----------
-      function generateCinemaHallIR(ctx, decaySeconds) {
-        const sr = ctx.sampleRate;
-        const preDelaySamples = Math.floor(sr * 0.025); // 25ms pre-delay
-        const tailSamples = Math.max(1, Math.floor(sr * decaySeconds));
-        const total = preDelaySamples + tailSamples;
-        const buffer = ctx.createBuffer(2, total, sr);
+    micSource = ctx.createMediaStreamSource(micStream);
+    micGainNode = ctx.createGain();
+    micGainNode.gain.value = params.micGain;
+    micAnalyser = ctx.createAnalyser();
+    micAnalyser.fftSize = 1024;
 
-        for (let ch = 0; ch < 2; ch++) {
-          const data = buffer.getChannelData(ch);
-          // Subtle early reflections
-          const erTimes = ch === 0 ? [0.008, 0.015, 0.021] : [0.010, 0.017, 0.023];
-          erTimes.forEach((t, idx) => {
-            const pos = Math.floor(t * sr);
-            if (pos < total) data[pos] += (0.35 - idx * 0.08) * (ch === 0 ? 1 : -1);
-          });
-          // Lush decorrelated exponential tail
-          for (let i = 0; i < tailSamples; i++) {
-            const norm = i / tailSamples;
-            const env = Math.pow(1 - norm, 2.7);
-            data[preDelaySamples + i] += (Math.random() * 2 - 1) * env * 0.65;
-          }
-        }
-        return buffer;
+    micSource.connect(micGainNode);
+    micGainNode.connect(micAnalyser);
+    updateLiveMonitorRouting();
+
+    const trackLabel = micStream.getAudioTracks()[0]?.label || 'USB / External Mic';
+    $('statusDot').className = 'dot on';
+    $('statusText').textContent = `${trackLabel.slice(0, 26)} • ${(ctx.sampleRate/1000).toFixed(1)}kHz`;
+    return micStream;
+  }
+
+  function releaseMicStream() {
+    if (micMonitorChain) {
+      try { micMonitorChain.output.disconnect(); } catch(e){}
+      try { micGainNode && micGainNode.disconnect(micMonitorChain.input); } catch(e){}
+      micMonitorChain = null;
+    }
+    if (scriptRecorder) {
+      try { scriptRecorder.disconnect(); } catch(e){}
+      scriptRecorder = null;
+    }
+    if (micSource) { try { micSource.disconnect(); } catch(e){} micSource = null; }
+    if (micGainNode) { try { micGainNode.disconnect(); } catch(e){} micGainNode = null; }
+    if (micStream) {
+      micStream.getTracks().forEach(t => t.stop());
+      micStream = null;
+    }
+    $('statusDot').className = 'dot';
+    $('statusText').textContent = 'Playback Mode (Mic Released)';
+    $('meterFill').style.width = '0%';
+    $('meterPeak').style.left = '0%';
+    $('meterDb').textContent = '-∞ dB';
+  }
+
+  function updateLiveMonitorRouting() {
+    if (!micGainNode || !audioCtx) return;
+    if (micMonitorChain) {
+      try { micGainNode.disconnect(micMonitorChain.input); } catch(e){}
+      try { micMonitorChain.output.disconnect(); } catch(e){}
+      micMonitorChain = null;
+    }
+    if (params.monitorOn) {
+      micMonitorChain = buildVocalDSPChain(audioCtx, params, !fxEnabled);
+      micGainNode.connect(micMonitorChain.input);
+      micMonitorChain.output.connect(audioCtx.destination);
+    }
+  }
+
+  $('btnQuickMic').addEventListener('click', async () => {
+    if (micStream && micStream.active && !isRecording) {
+      releaseMicStream();
+      $('btnQuickMic').textContent = '🔌 Test Mic';
+      showToast('Mic released for speaker playback');
+      return;
+    }
+    try {
+      await openMicStream();
+      $('btnQuickMic').textContent = '🛑 Stop Test';
+      showToast('Mic active! Speak to check live meter.');
+    } catch (e) {
+      showToast('Mic permission denied! Allow microphone in Chrome.');
+    }
+  });
+
+  $('btnRefreshMic').addEventListener('click', async () => {
+    releaseMicStream();
+    try {
+      await openMicStream();
+      showToast('Mic refreshed & connected!');
+    } catch (e) {
+      showToast('Allow mic permission in Chrome settings.');
+    }
+  });
+
+  $('selMic').addEventListener('change', async () => {
+    if (micStream && micStream.active && !isRecording) {
+      releaseMicStream();
+      await openMicStream();
+    }
+  });
+
+  // ================= DSP ENGINE (LIVE + OFFLINE WAV) =================
+  function makeTubeCurve(amountPct) {
+    const k = (amountPct / 100) * 18;
+    const n = 2048;
+    const curve = new Float32Array(n);
+    for (let i = 0; i < n; i++) {
+      const x = (i * 2) / n - 1;
+      curve[i] = k < 0.01 ? x : ((1 + k) * x) / (1 + k * Math.abs(x));
+    }
+    return curve;
+  }
+
+  function getReverbIR(ctx, decaySec) {
+    const key = `${ctx.sampleRate}_${decaySec.toFixed(1)}`;
+    if (reverbIRCache.has(key)) return reverbIRCache.get(key);
+    const len = Math.floor(ctx.sampleRate * Math.max(0.4, decaySec));
+    const buf = ctx.createBuffer(2, len, ctx.sampleRate);
+    for (let ch = 0; ch < 2; ch++) {
+      const data = buf.getChannelData(ch);
+      for (let i = 0; i < len; i++) {
+        const t = i / len;
+        // Early reflection shimmer + smooth exponential tail
+        const env = Math.pow(1 - t, 2.8);
+        data[i] = (Math.random() * 2 - 1) * env * 0.65;
       }
+    }
+    if (reverbIRCache.size > 12) reverbIRCache.clear();
+    reverbIRCache.set(key, buf);
+    return buf;
+  }
 
-      // ---------- Smooth Tanh Analog Tube Warmth Curve ----------
-      function makeTubeCurve(drivePercent) {
-        const n = 2048;
-        const curve = new Float32Array(n);
-        const drive = 1 + (drivePercent / 100) * 4.5;
-        const norm = Math.tanh(drive);
-        for (let i = 0; i < n; i++) {
-          const x = (i * 2) / n - 1;
-          curve[i] = drivePercent <= 0 ? x : Math.tanh(x * drive) / norm;
-        }
-        return curve;
+  function applyNoiseGateBuffer(ctx, srcBuffer, threshDb) {
+    const out = ctx.createBuffer(srcBuffer.numberOfChannels, srcBuffer.length, srcBuffer.sampleRate);
+    const threshLin = dbToLin(threshDb);
+    const sr = srcBuffer.sampleRate;
+    const attackCoef = Math.exp(-1 / (0.012 * sr));
+    const releaseCoef = Math.exp(-1 / (0.14 * sr));
+    const rmsCoef = Math.exp(-1 / (0.015 * sr));
+
+    for (let ch = 0; ch < srcBuffer.numberOfChannels; ch++) {
+      const inp = srcBuffer.getChannelData(ch);
+      const o = out.getChannelData(ch);
+      let env = 0;
+      let gain = 1;
+      for (let i = 0; i < inp.length; i++) {
+        const a = Math.abs(inp[i]);
+        env = rmsCoef * env + (1 - rmsCoef) * a;
+        const target = env >= threshLin ? 1.0 : 0.04;
+        const coef = target > gain ? attackCoef : releaseCoef;
+        gain = coef * gain + (1 - coef) * target;
+        o[i] = inp[i] * gain;
       }
+    }
+    return out;
+  }
 
-      // ---------- Modular Master Bus (Polish EQ + Brickwall Limiter) ----------
-      function buildMasterBus(ctx, mode, destination) {
-        const input = ctx.createGain();
-        const lowShelf = ctx.createBiquadFilter();
-        lowShelf.type = 'lowshelf';
-        lowShelf.frequency.value = 100;
+  function buildVocalDSPChain(ctx, p, bypass) {
+    const input = ctx.createGain();
+    const output = ctx.createGain();
 
-        const highShelf = ctx.createBiquadFilter();
-        highShelf.type = 'highshelf';
-        highShelf.frequency.value = 8500;
+    if (bypass) {
+      const vol = ctx.createGain();
+      vol.gain.value = dbToLin(p.vocalVol);
+      input.connect(vol);
+      vol.connect(output);
+      return { input, output, nodes: { vocalVol: vol }, bypass: true };
+    }
 
-        const makeup = ctx.createGain();
+    // 1. High-pass Low Cut
+    const lowCut = ctx.createBiquadFilter();
+    lowCut.type = 'highpass';
+    lowCut.frequency.value = p.lowCut;
 
-        const limiter = ctx.createDynamicsCompressor();
-        limiter.threshold.value = -1.0;
-        limiter.knee.value = 0;
-        limiter.ratio.value = 20.0;
-        limiter.attack.value = 0.002;
-        limiter.release.value = 0.08;
+    // 2. Analog Tube Warmth (Dry + Wet Saturator)
+    const tubeDry = ctx.createGain();
+    const tubeWet = ctx.createGain();
+    const shaper = ctx.createWaveShaper();
+    shaper.curve = makeTubeCurve(p.tube);
+    shaper.oversample = '2x';
+    const tubeAmt = p.tube / 100;
+    tubeDry.gain.value = 1 - tubeAmt * 0.35;
+    tubeWet.gain.value = tubeAmt * 0.65;
+    const tubeSum = ctx.createGain();
 
-        input.connect(lowShelf);
-        lowShelf.connect(highShelf);
-        highShelf.connect(makeup);
-        makeup.connect(limiter);
-        limiter.connect(destination);
+    // 3. 3-Band Cinema EQ
+    const eqWarmth = ctx.createBiquadFilter();
+    eqWarmth.type = 'peaking'; eqWarmth.frequency.value = 220; eqWarmth.Q.value = 1.0; eqWarmth.gain.value = p.eqWarmth;
 
-        const applyMode = (m, now = 0) => {
-          const set = (param, val) => {
-            if (now > 0) param.setTargetAtTime(val, now, 0.02);
-            else param.value = val;
-          };
-          if (m === 'clarity') {
-            set(lowShelf.gain, 0.5);
-            set(highShelf.gain, 2.2);
-            set(makeup.gain, dbToGain(1.2));
-          } else if (m === 'cinema_warm') {
-            set(lowShelf.gain, 2.0);
-            set(highShelf.gain, 1.0);
-            set(makeup.gain, dbToGain(1.5));
-          } else if (m === 'loud_punch') {
-            set(lowShelf.gain, 1.8);
-            set(highShelf.gain, 2.5);
-            set(makeup.gain, dbToGain(3.0));
-          } else {
-            set(lowShelf.gain, 0);
-            set(highShelf.gain, 0);
-            set(makeup.gain, 1.0);
-          }
-        };
+    const eqPresence = ctx.createBiquadFilter();
+    eqPresence.type = 'peaking'; eqPresence.frequency.value = 2800; eqPresence.Q.value = 1.2; eqPresence.gain.value = p.eqPresence;
 
-        applyMode(mode, 0);
-        return { input, applyMode, limiter };
+    const eqAir = ctx.createBiquadFilter();
+    eqAir.type = 'highshelf'; eqAir.frequency.value = 9500; eqAir.gain.value = p.eqAir;
+
+    // 4. De-Esser
+    const deess = ctx.createBiquadFilter();
+    deess.type = 'peaking'; deess.frequency.value = 6800; deess.Q.value = 2.6;
+    deess.gain.value = -(p.deess / 100) * 9.0;
+
+    // 5. Studio Compressor + Makeup
+    const comp = ctx.createDynamicsCompressor();
+    comp.threshold.value = p.compThresh;
+    comp.ratio.value = p.compRatio;
+    comp.knee.value = 12;
+    comp.attack.value = 0.01;
+    comp.release.value = 0.12;
+
+    const makeup = ctx.createGain();
+    makeup.gain.value = dbToLin(p.compGain);
+
+    // Core serial wiring
+    input.connect(lowCut);
+    lowCut.connect(tubeDry);
+    lowCut.connect(shaper);
+    shaper.connect(tubeWet);
+    tubeDry.connect(tubeSum);
+    tubeWet.connect(tubeSum);
+    tubeSum.connect(eqWarmth);
+    eqWarmth.connect(eqPresence);
+    eqPresence.connect(eqAir);
+    eqAir.connect(deess);
+    deess.connect(comp);
+    comp.connect(makeup);
+
+    // 6. Parallel Space Bus (Dry + Stereo Doubler + Hall Reverb + Ping-Pong Echo)
+    const mixSum = ctx.createGain();
+    makeup.connect(mixSum);
+
+    // Stereo Vocal Doubler
+    const dblDelayL = ctx.createDelay(0.1);
+    const dblDelayR = ctx.createDelay(0.1);
+    dblDelayL.delayTime.value = Math.max(0.005, (p.doublerSpread * 0.85) / 1000);
+    dblDelayR.delayTime.value = Math.max(0.008, (p.doublerSpread * 1.35) / 1000);
+    const dblPanL = ctx.createStereoPanner ? ctx.createStereoPanner() : ctx.createGain();
+    const dblPanR = ctx.createStereoPanner ? ctx.createStereoPanner() : ctx.createGain();
+    if (dblPanL.pan) dblPanL.pan.value = -0.75;
+    if (dblPanR.pan) dblPanR.pan.value = 0.75;
+    const dblMixGain = ctx.createGain();
+    dblMixGain.gain.value = (p.doublerMix / 100) * 0.55;
+
+    // Subtle chorus modulation for rich movie doubler
+    const lfo = ctx.createOscillator();
+    const lfoGainL = ctx.createGain();
+    const lfoGainR = ctx.createGain();
+    lfo.frequency.value = 0.65;
+    lfoGainL.gain.value = 0.0014;
+    lfoGainR.gain.value = -0.0014;
+    lfo.connect(lfoGainL); lfoGainL.connect(dblDelayL.delayTime);
+    lfo.connect(lfoGainR); lfoGainR.connect(dblDelayR.delayTime);
+    lfo.start(0);
+
+    makeup.connect(dblDelayL); dblDelayL.connect(dblPanL); dblPanL.connect(dblMixGain);
+    makeup.connect(dblDelayR); dblDelayR.connect(dblPanR); dblPanR.connect(dblMixGain);
+    dblMixGain.connect(mixSum);
+
+    // Cinema Hall Reverb
+    const convolver = ctx.createConvolver();
+    convolver.buffer = getReverbIR(ctx, p.reverbDecay);
+    const revTone = ctx.createBiquadFilter();
+    revTone.type = 'lowpass'; revTone.frequency.value = p.reverbTone;
+    const revGain = ctx.createGain();
+    revGain.gain.value = (p.reverbMix / 100) * 0.95;
+
+    makeup.connect(convolver);
+    convolver.connect(revTone);
+    revTone.connect(revGain);
+    revGain.connect(mixSum);
+
+    // Ping-Pong Echo
+    const echoIn = ctx.createGain();
+    echoIn.gain.value = (p.echoMix / 100) * 0.75;
+    const echoDelayL = ctx.createDelay(1.0);
+    const echoDelayR = ctx.createDelay(1.0);
+    echoDelayL.delayTime.value = p.echoTime / 1000;
+    echoDelayR.delayTime.value = p.echoTime / 1000;
+    const echoFilter = ctx.createBiquadFilter();
+    echoFilter.type = 'lowpass'; echoFilter.frequency.value = 4200;
+    const echoFb = ctx.createGain();
+    echoFb.gain.value = p.echoFb / 100;
+    const echoPanL = ctx.createStereoPanner ? ctx.createStereoPanner() : ctx.createGain();
+    const echoPanR = ctx.createStereoPanner ? ctx.createStereoPanner() : ctx.createGain();
+    if (echoPanL.pan) echoPanL.pan.value = -0.65;
+    if (echoPanR.pan) echoPanR.pan.value = 0.65;
+
+    makeup.connect(echoIn);
+    echoIn.connect(echoDelayL);
+    echoDelayL.connect(echoPanL); echoPanL.connect(mixSum);
+    echoDelayL.connect(echoDelayR);
+    echoDelayR.connect(echoPanR); echoPanR.connect(mixSum);
+    echoDelayR.connect(echoFilter);
+    echoFilter.connect(echoFb);
+    echoFb.connect(echoDelayL);
+
+    // 7. Vocal Volume + Mastering Polish + Limiter
+    const vocalVol = ctx.createGain();
+    vocalVol.gain.value = dbToLin(p.vocalVol);
+
+    const masterEqLow = ctx.createBiquadFilter();
+    masterEqLow.type = 'lowshelf'; masterEqLow.frequency.value = 140;
+    const masterEqHigh = ctx.createBiquadFilter();
+    masterEqHigh.type = 'highshelf'; masterEqHigh.frequency.value = 8500;
+    const masterDrive = ctx.createGain();
+    const limiter = ctx.createDynamicsCompressor();
+    limiter.threshold.value = -1.2;
+    limiter.knee.value = 3;
+    limiter.ratio.value = 20;
+    limiter.attack.value = 0.002;
+    limiter.release.value = 0.05;
+
+    applyMasterSettings(p.masterMode, masterEqLow, masterEqHigh, masterDrive);
+
+    mixSum.connect(vocalVol);
+    vocalVol.connect(masterEqLow);
+    masterEqLow.connect(masterEqHigh);
+    masterEqHigh.connect(masterDrive);
+    masterDrive.connect(limiter);
+    limiter.connect(output);
+
+    return {
+      input, output, bypass: false, lfo,
+      nodes: {
+        lowCut, tubeDry, tubeWet, shaper, eqWarmth, eqPresence, eqAir, deess,
+        comp, makeup, dblDelayL, dblDelayR, dblMixGain,
+        convolver, revTone, revGain, echoIn, echoDelayL, echoDelayR, echoFb,
+        vocalVol, masterEqLow, masterEqHigh, masterDrive
       }
+    };
+  }
 
-      // ---------- Shared Modular Vocal DSP Graph (Live & Offline Identical) ----------
-      function buildVocalDSPChain(ctx, p, destination, isOffline = false, offlineVocalBuf = null, offlineStartSec = 0, offlineOffsetSec = 0) {
-        const input = ctx.createGain();
-        const vocalVol = ctx.createGain();
-        vocalVol.gain.value = dbToGain(p.vocalVolDb);
-        vocalVol.connect(destination);
+  function applyMasterSettings(mode, lowEq, highEq, drive) {
+    if (mode === 'clarity') {
+      lowEq.gain.value = 0.8; highEq.gain.value = 1.8; drive.gain.value = 1.12;
+    } else if (mode === 'warm') {
+      lowEq.gain.value = 2.2; highEq.gain.value = 1.0; drive.gain.value = 1.15;
+    } else if (mode === 'loud') {
+      lowEq.gain.value = 1.5; highEq.gain.value = 2.2; drive.gain.value = 1.32;
+    } else {
+      lowEq.gain.value = 0; highEq.gain.value = 0; drive.gain.value = 1.0;
+    }
+  }
 
-        // A/B Bypass Routing
-        const wetPathIn = ctx.createGain();
-        const dryBypassPath = ctx.createGain();
-        wetPathIn.gain.value = isFxBypassed ? 0 : 1;
-        dryBypassPath.gain.value = isFxBypassed ? 1 : 0;
-
-        input.connect(wetPathIn);
-        input.connect(dryBypassPath);
-        dryBypassPath.connect(vocalVol);
-
-        // 1. Noise Gate
-        const gateGain = ctx.createGain();
-        gateGain.gain.value = 1.0;
-        wetPathIn.connect(gateGain);
-
-        let gateAnalyser = null;
-        if (!isOffline) {
-          gateAnalyser = ctx.createAnalyser();
-          gateAnalyser.fftSize = 512;
-          wetPathIn.connect(gateAnalyser);
-        } else if (p.gateOn && offlineVocalBuf) {
-          // Exact Offline RMS Envelope Automation
-          const data = offlineVocalBuf.getChannelData(0);
-          const sr = offlineVocalBuf.sampleRate;
-          const frameSize = Math.floor(sr * 0.015); // 15ms frames
-          const threshLin = dbToGain(p.gateThreshDb);
-          const startIdx = Math.floor(offlineOffsetSec * sr);
-          gateGain.gain.setValueAtTime(1.0, 0);
-          for (let i = startIdx; i < data.length; i += frameSize) {
-            let sum = 0;
-            const end = Math.min(i + frameSize, data.length);
-            for (let j = i; j < end; j++) sum += data[j] * data[j];
-            const rms = Math.sqrt(sum / Math.max(1, end - i));
-            const t = offlineStartSec + (i - startIdx) / sr;
-            const target = rms >= threshLin ? 1.0 : 0.06;
-            gateGain.gain.setTargetAtTime(target, Math.max(0, t), 0.025);
-          }
-        }
-
-        // 2. 4-Band Cinema Vocal EQ
-        const hpf = ctx.createBiquadFilter();
-        hpf.type = 'highpass';
-        hpf.frequency.value = p.hpfHz;
-        hpf.Q.value = 0.707;
-
-        const eqWarm = ctx.createBiquadFilter();
-        eqWarm.type = 'peaking';
-        eqWarm.frequency.value = 220;
-        eqWarm.Q.value = 1.2;
-        eqWarm.gain.value = p.eqWarmDb;
-
-        const eqPres = ctx.createBiquadFilter();
-        eqPres.type = 'peaking';
-        eqPres.frequency.value = 2800;
-        eqPres.Q.value = 1.1;
-        eqPres.gain.value = p.eqPresDb;
-
-        const eqAir = ctx.createBiquadFilter();
-        eqAir.type = 'highshelf';
-        eqAir.frequency.value = 10000;
-        eqAir.gain.value = p.eqAirDb;
-
-        gateGain.connect(hpf);
-        hpf.connect(eqWarm);
-        eqWarm.connect(eqPres);
-        eqPres.connect(eqAir);
-
-        // 3. Analog Tube Warmth (Parallel Blend)
-        const tubeDry = ctx.createGain();
-        const tubeWet = ctx.createGain();
-        const tubeShaper = ctx.createWaveShaper();
-        tubeShaper.curve = makeTubeCurve(p.warmth);
-        tubeShaper.oversample = '2x';
-
-        const warmthMix = (p.warmth / 100) * 0.55;
-        tubeDry.gain.value = 1.0 - warmthMix * 0.35;
-        tubeWet.gain.value = warmthMix;
-
-        const postTube = ctx.createGain();
-        eqAir.connect(tubeDry);
-        tubeDry.connect(postTube);
-        eqAir.connect(tubeShaper);
-        tubeShaper.connect(tubeWet);
-        tubeWet.connect(postTube);
-
-        // 4. De-Esser ('స, శ, ష' Softener)
-        const deesser = ctx.createBiquadFilter();
-        deesser.type = 'peaking';
-        deesser.frequency.value = p.deessFreq;
-        deesser.Q.value = 2.8;
-        deesser.gain.value = -(p.deessAmt / 100) * 9.5;
-        postTube.connect(deesser);
-
-        // 5. Studio Vocal Compressor + Makeup Gain
-        const comp = ctx.createDynamicsCompressor();
-        comp.threshold.value = p.compThreshDb;
-        comp.ratio.value = p.compRatio;
-        comp.attack.value = 0.008;
-        comp.release.value = 0.09;
-        comp.knee.value = 8;
-
-        const compGain = ctx.createGain();
-        compGain.gain.value = dbToGain(p.compGainDb);
-
-        deesser.connect(comp);
-        comp.connect(compGain);
-
-        // Dry Core to Output
-        compGain.connect(vocalVol);
-
-        // 6. Stereo Vocal Doubler (Modulated Haas Stereo Delays)
-        const doublerGain = ctx.createGain();
-        doublerGain.gain.value = (p.doublerMix / 100) * 0.48;
-
-        const dblDelayL = ctx.createDelay(0.1);
-        const dblDelayR = ctx.createDelay(0.1);
-        dblDelayL.delayTime.value = (p.doublerSpreadMs * 0.75) / 1000;
-        dblDelayR.delayTime.value = (p.doublerSpreadMs * 1.15) / 1000;
-
-        // Subtle LFO Pitch/Time Modulation
-        const lfoL = ctx.createOscillator();
-        const lfoR = ctx.createOscillator();
-        lfoL.frequency.value = 0.45;
-        lfoR.frequency.value = 0.62;
-        const lfoDepthL = ctx.createGain();
-        const lfoDepthR = ctx.createGain();
-        lfoDepthL.gain.value = 0.0012;
-        lfoDepthR.gain.value = 0.0014;
-        lfoL.connect(lfoDepthL);
-        lfoDepthL.connect(dblDelayL.delayTime);
-        lfoR.connect(lfoDepthR);
-        lfoDepthR.connect(dblDelayR.delayTime);
-        lfoL.start();
-        lfoR.start();
-
-        const panL = ctx.createStereoPanner();
-        const panR = ctx.createStereoPanner();
-        panL.pan.value = -0.8;
-        panR.pan.value = 0.8;
-
-        compGain.connect(dblDelayL);
-        dblDelayL.connect(panL);
-        panL.connect(doublerGain);
-
-        compGain.connect(dblDelayR);
-        dblDelayR.connect(panR);
-        panR.connect(doublerGain);
-        doublerGain.connect(vocalVol);
-
-        // 7. Cinema Hall Reverb (True Stereo Convolver + Damping LPF)
-        const convolver = ctx.createConvolver();
-        convolver.buffer = generateCinemaHallIR(ctx, p.revDecay);
-
-        const revTone = ctx.createBiquadFilter();
-        revTone.type = 'lowpass';
-        revTone.frequency.value = p.revToneHz;
-
-        const revGain = ctx.createGain();
-        revGain.gain.value = p.revMix / 100;
-
-        compGain.connect(convolver);
-        convolver.connect(revTone);
-        revTone.connect(revGain);
-        revGain.connect(vocalVol);
-
-        // 8. Cinematic Ping-Pong Echo (Cross-Fed Stereo Delay)
-        const delL = ctx.createDelay(1.0);
-        const delR = ctx.createDelay(1.0);
-        delL.delayTime.value = p.delTimeMs / 1000;
-        delR.delayTime.value = p.delTimeMs / 1000;
-
-        const delLPF = ctx.createBiquadFilter();
-        delLPF.type = 'lowpass';
-        delLPF.frequency.value = 2800;
-
-        const delFb = ctx.createGain();
-        delFb.gain.value = p.delFb / 100;
-
-        const delMix = ctx.createGain();
-        delMix.gain.value = p.delMix / 100;
-
-        const delPanL = ctx.createStereoPanner();
-        const delPanR = ctx.createStereoPanner();
-        delPanL.pan.value = -0.85;
-        delPanR.pan.value = 0.85;
-
-        compGain.connect(delL);
-        delL.connect(delPanL);
-        delPanL.connect(delMix);
-
-        delL.connect(delLPF);
-        delLPF.connect(delR);
-        delR.connect(delPanR);
-        delPanR.connect(delMix);
-
-        delR.connect(delFb);
-        delFb.connect(delL);
-        delMix.connect(vocalVol);
-
-        return {
-          input, wetPathIn, dryBypassPath, gateGain, gateAnalyser,
-          hpf, eqWarm, eqPres, eqAir, tubeDry, tubeWet, tubeShaper,
-          deesser, comp, compGain, doublerGain, dblDelayL, dblDelayR,
-          convolver, revTone, revGain, delL, delR, delFb, delMix, vocalVol
-        };
+  function updateLiveFXNodes() {
+    if (!liveChain || liveChain.bypass) {
+      if (liveChain && liveChain.nodes.vocalVol) {
+        liveChain.nodes.vocalVol.gain.value = dbToLin(params.vocalVol);
       }
+      return;
+    }
+    const n = liveChain.nodes;
+    n.lowCut.frequency.value = params.lowCut;
+    n.shaper.curve = makeTubeCurve(params.tube);
+    const t = params.tube / 100;
+    n.tubeDry.gain.value = 1 - t * 0.35;
+    n.tubeWet.gain.value = t * 0.65;
+    n.eqWarmth.gain.value = params.eqWarmth;
+    n.eqPresence.gain.value = params.eqPresence;
+    n.eqAir.gain.value = params.eqAir;
+    n.deess.gain.value = -(params.deess / 100) * 9.0;
+    n.comp.threshold.value = params.compThresh;
+    n.comp.ratio.value = params.compRatio;
+    n.makeup.gain.value = dbToLin(params.compGain);
+    n.dblDelayL.delayTime.value = Math.max(0.005, (params.doublerSpread * 0.85) / 1000);
+    n.dblDelayR.delayTime.value = Math.max(0.008, (params.doublerSpread * 1.35) / 1000);
+    n.dblMixGain.gain.value = (params.doublerMix / 100) * 0.55;
+    n.revTone.frequency.value = params.reverbTone;
+    n.revGain.gain.value = (params.reverbMix / 100) * 0.95;
+    n.echoIn.gain.value = (params.echoMix / 100) * 0.75;
+    n.echoDelayL.delayTime.value = params.echoTime / 1000;
+    n.echoDelayR.delayTime.value = params.echoTime / 1000;
+    n.echoFb.gain.value = params.echoFb / 100;
+    n.vocalVol.gain.value = dbToLin(params.vocalVol);
+    applyMasterSettings(params.masterMode, n.masterEqLow, n.masterEqHigh, n.masterDrive);
 
-      // ---------- Initialize / Resume Live AudioContext ----------
-      async function ensureAudioCtx() {
-        if (!audioCtx) {
-          const AC = window.AudioContext || window.webkitAudioContext;
-          audioCtx = new AC({ latencyHint: 'interactive' });
-          $('topSampleRate').textContent = `${(audioCtx.sampleRate / 1000).toFixed(1)} kHz`;
+    if (activeBackingGain) {
+      activeBackingGain.gain.value = (soloVocal || muteMusic) ? 0 : dbToLin(params.backingVol);
+    }
+    if (activePocketEq) {
+      activePocketEq.gain.value = params.pocketOn ? params.pocketDepth : 0;
+    }
+  }
 
-          // Master Bus
-          liveMasterBus = buildMasterBus(audioCtx, params.masterMode, audioCtx.destination);
+  // ================= RECORDING (LOSSLESS PCM) =================
+  function beep(freq = 880, dur = 0.08) {
+    try {
+      const ctx = ensureAudioCtx();
+      const o = ctx.createOscillator();
+      const g = ctx.createGain();
+      o.frequency.value = freq;
+      g.gain.value = 0.12;
+      o.connect(g); g.connect(ctx.destination);
+      o.start();
+      o.stop(ctx.currentTime + dur);
+    } catch (e) {}
+  }
 
-          // Backing Track Bus
-          liveBackingPocketEq = audioCtx.createBiquadFilter();
-          liveBackingPocketEq.type = 'peaking';
-          liveBackingPocketEq.frequency.value = 2500;
-          liveBackingPocketEq.Q.value = 1.4;
-          liveBackingPocketEq.gain.value = params.pocketMixOn ? params.pocketDepthDb : 0;
+  async function runCountdown() {
+    const ov = $('countdownOverlay');
+    const num = $('countdownNum');
+    ov.classList.add('show');
+    for (let i = 3; i >= 1; i--) {
+      num.textContent = i;
+      beep(i === 1 ? 1100 : 750, 0.09);
+      await new Promise(r => setTimeout(r, 750));
+    }
+    ov.classList.remove('show');
+  }
 
-          liveBackingGain = audioCtx.createGain();
-          liveBackingGain.gain.value = dbToGain(params.backingVolDb);
+  async function startRecording() {
+    stopPlayback();
+    try {
+      await openMicStream();
+    } catch (e) {
+      showToast('Mic permission denied! Allow microphone in Chrome.');
+      return;
+    }
 
-          liveBackingPocketEq.connect(liveBackingGain);
-          liveBackingGain.connect(liveMasterBus.input);
+    if (useCountdown) {
+      await runCountdown();
+    }
 
-          // Live Vocal DSP Chain
-          liveVocalChain = buildVocalDSPChain(audioCtx, params, liveMasterBus.input, false);
-          cachedReverbDecay = params.revDecay;
+    const ctx = ensureAudioCtx();
+    recordedChunks = [];
+    isRecording = true;
+    playOffset = 0;
 
-          // Input Analyser & Monitor Gain
-          inputAnalyser = audioCtx.createAnalyser();
-          inputAnalyser.fftSize = 1024;
-          inputAnalyser.smoothingTimeConstant = 0.7;
+    // ScriptProcessor for universal raw 32-bit float PCM capture on Android Chrome
+    scriptRecorder = ctx.createScriptProcessor(4096, 1, 1);
+    const silentOut = ctx.createGain();
+    silentOut.gain.value = 0;
+    micGainNode.connect(scriptRecorder);
+    scriptRecorder.connect(silentOut);
+    silentOut.connect(ctx.destination);
 
-          monitorGainNode = audioCtx.createGain();
-          monitorGainNode.gain.value = $('chkLiveMonitor').checked ? 1.0 : 0.0;
-          monitorGainNode.connect(liveVocalChain.input);
+    scriptRecorder.onaudioprocess = e => {
+      if (!isRecording) return;
+      const ch = e.inputBuffer.getChannelData(0);
+      recordedChunks.push(new Float32Array(ch));
+    };
 
-          // Zero-gain sink for ScriptProcessorNode
-          silentSinkNode = audioCtx.createGain();
-          silentSinkNode.gain.value = 0;
-          silentSinkNode.connect(audioCtx.destination);
+    // Play backing track along while singing if loaded
+    if (backingBuffer && !muteMusic && !soloVocal) {
+      activeBackingSrc = ctx.createBufferSource();
+      activeBackingSrc.buffer = backingBuffer;
+      activeBackingGain = ctx.createGain();
+      activeBackingGain.gain.value = dbToLin(params.backingVol);
+      activeBackingSrc.connect(activeBackingGain);
+      activeBackingGain.connect(ctx.destination);
+      activeBackingSrc.start(0, 0);
+    }
 
-          startMetersLoop();
-        }
-        if (audioCtx.state === 'suspended') {
-          await audioCtx.resume();
-        }
+    recordStartTime = ctx.currentTime;
+    $('btnRecord').textContent = '■ Stop (ఆపండి)';
+    $('btnRecord').classList.add('recording');
+    $('statusDot').className = 'dot rec';
+    $('statusText').textContent = 'Recording Studio PCM...';
+    showToast('Recording started! Sing into Fifine logo side.');
+  }
+
+  function stopRecording() {
+    if (!isRecording) return;
+    isRecording = false;
+
+    if (activeBackingSrc) {
+      try { activeBackingSrc.stop(); } catch(e){}
+      activeBackingSrc = null;
+    }
+
+    const ctx = ensureAudioCtx();
+    const totalLen = recordedChunks.reduce((acc, a) => acc + a.length, 0);
+    if (totalLen > 0) {
+      vocalBuffer = ctx.createBuffer(1, totalLen, ctx.sampleRate);
+      const out = vocalBuffer.getChannelData(0);
+      let off = 0;
+      for (const chunk of recordedChunks) {
+        out.set(chunk, off);
+        off += chunk.length;
       }
+      $('vocalDurBadge').textContent = `✅ Vocal: ${formatShort(vocalBuffer.duration)}`;
+      showToast(`Recorded ${formatShort(vocalBuffer.duration)}! Tap Play to listen.`);
+    } else {
+      showToast('No audio captured. Check OTG & Mic Gain.');
+    }
 
-      // ---------- Update Live DSP Parameters Smoothly ----------
-      function updateLiveDSP() {
-        if (!audioCtx || !liveVocalChain) return;
-        const now = audioCtx.currentTime;
-        const c = liveVocalChain;
+    // CRITICAL FOR ANDROID/VIVO: Release mic stream immediately if live monitoring is OFF
+    // so playback audio routes cleanly back to media speakers/headphones!
+    if (!params.monitorOn) {
+      releaseMicStream();
+      $('btnQuickMic').textContent = '🔌 Test Mic';
+    } else {
+      if (scriptRecorder) { try { scriptRecorder.disconnect(); } catch(e){} scriptRecorder = null; }
+      $('statusDot').className = 'dot on';
+    }
 
-        c.wetPathIn.gain.setTargetAtTime(isFxBypassed ? 0 : 1, now, 0.015);
-        c.dryBypassPath.gain.setTargetAtTime(isFxBypassed ? 1 : 0, now, 0.015);
+    $('btnRecord').textContent = '● Record (రికార్డ్)';
+    $('btnRecord').classList.remove('recording');
+    playOffset = 0;
+    updateTimeDisplays();
+    drawTimeline();
+  }
 
-        c.hpf.frequency.setTargetAtTime(params.hpfHz, now, 0.02);
-        c.eqWarm.gain.setTargetAtTime(params.eqWarmDb, now, 0.02);
-        c.eqPres.gain.setTargetAtTime(params.eqPresDb, now, 0.02);
-        c.eqAir.gain.setTargetAtTime(params.eqAirDb, now, 0.02);
+  $('btnRecord').addEventListener('click', () => {
+    if (isRecording) stopRecording();
+    else startRecording();
+  });
 
-        const wMix = (params.warmth / 100) * 0.55;
-        c.tubeDry.gain.setTargetAtTime(1.0 - wMix * 0.35, now, 0.02);
-        c.tubeWet.gain.setTargetAtTime(wMix, now, 0.02);
-        c.tubeShaper.curve = makeTubeCurve(params.warmth);
+  // ================= PLAYBACK ENGINE =================
+  function getTotalDuration() {
+    const v = vocalBuffer ? vocalBuffer.duration : 0;
+    const b = backingBuffer ? backingBuffer.duration : 0;
+    return Math.max(v, b, 0);
+  }
 
-        c.deesser.frequency.setTargetAtTime(params.deessFreq, now, 0.02);
-        c.deesser.gain.setTargetAtTime(-(params.deessAmt / 100) * 9.5, now, 0.02);
+  function startPlayback() {
+    if (isRecording) stopRecording();
+    const totalDur = getTotalDuration();
+    if (totalDur <= 0) {
+      showToast('Record your voice or load a karaoke track first!');
+      return;
+    }
+    // Release mic before playback on Android so speaker/headphone volume is full
+    if (micStream && !params.monitorOn) {
+      releaseMicStream();
+      $('btnQuickMic').textContent = '🔌 Test Mic';
+    }
 
-        c.comp.threshold.setTargetAtTime(params.compThreshDb, now, 0.02);
-        c.comp.ratio.setTargetAtTime(params.compRatio, now, 0.02);
-        c.compGain.gain.setTargetAtTime(dbToGain(params.compGainDb), now, 0.02);
+    const ctx = ensureAudioCtx();
+    if (playOffset >= totalDur - 0.05) playOffset = 0;
+    stopPlayback(false);
 
-        c.doublerGain.gain.setTargetAtTime((params.doublerMix / 100) * 0.48, now, 0.02);
-        c.dblDelayL.delayTime.setTargetAtTime((params.doublerSpreadMs * 0.75) / 1000, now, 0.02);
-        c.dblDelayR.delayTime.setTargetAtTime((params.doublerSpreadMs * 1.15) / 1000, now, 0.02);
+    const now = ctx.currentTime + 0.03;
+    playStartCtxTime = now - playOffset;
 
-        c.revGain.gain.setTargetAtTime(params.revMix / 100, now, 0.02);
-        c.revTone.frequency.setTargetAtTime(params.revToneHz, now, 0.02);
-        if (Math.abs(cachedReverbDecay - params.revDecay) > 0.05) {
-          cachedReverbDecay = params.revDecay;
-          c.convolver.buffer = generateCinemaHallIR(audioCtx, params.revDecay);
-        }
-
-        c.delL.delayTime.setTargetAtTime(params.delTimeMs / 1000, now, 0.03);
-        c.delR.delayTime.setTargetAtTime(params.delTimeMs / 1000, now, 0.03);
-        c.delFb.gain.setTargetAtTime(params.delFb / 100, now, 0.02);
-        c.delMix.gain.setTargetAtTime(params.delMix / 100, now, 0.02);
-
-        c.vocalVol.gain.setTargetAtTime(dbToGain(params.vocalVolDb), now, 0.02);
-
-        // Backing Bus
-        const backingMuted = isMuteBacking || isSoloVocal;
-        liveBackingGain.gain.setTargetAtTime(backingMuted ? 0 : dbToGain(params.backingVolDb), now, 0.02);
-        liveBackingPocketEq.gain.setTargetAtTime(params.pocketMixOn ? params.pocketDepthDb : 0, now, 0.02);
-
-        // Master Bus
-        liveMasterBus.applyMode(params.masterMode, now);
+    // 1. Vocal Playback with full DSP Chain
+    if (vocalBuffer) {
+      let srcBuf = vocalBuffer;
+      if (fxEnabled && params.gateOn) {
+        srcBuf = applyNoiseGateBuffer(ctx, vocalBuffer, params.gateThresh);
       }
+      liveChain = buildVocalDSPChain(ctx, params, !fxEnabled);
+      liveChain.output.connect(ctx.destination);
 
-      // ---------- 1. Connect & Enumerate USB-C Microphone ----------
-      async function connectMicrophone(deviceId = null) {
-        try {
-          await ensureAudioCtx();
+      const vSrc = ctx.createBufferSource();
+      vSrc.buffer = srcBuf;
+      vSrc.connect(liveChain.input);
 
-          if (micStream) {
-            micStream.getTracks().forEach((t) => t.stop());
-          }
-          if (micSource) micSource.disconnect();
-          if (recorderNode) {
-            recorderNode.disconnect();
-            recorderNode = null;
-          }
-
-          const rawMode = $('chkRawMode').checked;
-          const constraints = {
-            audio: {
-              deviceId: deviceId ? { exact: deviceId } : undefined,
-              echoCancellation: !rawMode,
-              noiseSuppression: !rawMode,
-              autoGainControl: !rawMode,
-              channelCount: 1
-            }
-          };
-
-          micStream = await navigator.mediaDevices.getUserMedia(constraints);
-          micSource = audioCtx.createMediaStreamSource(micStream);
-
-          if (!micGainNode) {
-            micGainNode = audioCtx.createGain();
-          }
-          micGainNode.gain.value = Number($('rngMicGain').value);
-
-          micSource.connect(micGainNode);
-          micGainNode.connect(inputAnalyser);
-          micGainNode.connect(monitorGainNode);
-
-          // Lossless Float32 PCM Recorder Node
-          recorderNode = audioCtx.createScriptProcessor(4096, 1, 1);
-          recorderNode.onaudioprocess = (ev) => {
-            const inputData = ev.inputBuffer.getChannelData(0);
-            // Update live scrolling ring buffer for waveform
-            let peak = 0;
-            for (let i = 0; i < inputData.length; i++) {
-              const v = Math.abs(inputData[i]);
-              if (v > peak) peak = v;
-            }
-            if (isRecording) {
-              pcmChunks.push(new Float32Array(inputData));
-              pcmTotalLength += inputData.length;
-              liveWaveRing.copyWithin(0, 1);
-              liveWaveRing[liveWaveRing.length - 1] = peak;
-            }
-          };
-          micGainNode.connect(recorderNode);
-          recorderNode.connect(silentSinkNode);
-
-          await populateMicList(deviceId);
-
-          const activeTrack = micStream.getAudioTracks()[0];
-          const label = activeTrack ? activeTrack.label : 'USB-C Mic Connected';
-          $('topMicName').textContent = label;
-          $('topMicDot').className = 'w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399] flex-shrink-0';
-          showToast(`🎙️ Connected: ${label}`);
-        } catch (err) {
-          console.error(err);
-          showToast('❌ Mic permission denied or OTG is OFF.');
-        }
+      const latSec = params.latencyMs / 1000;
+      const vocalPos = playOffset - latSec;
+      if (vocalPos >= 0) {
+        if (vocalPos < srcBuf.duration) vSrc.start(now, vocalPos);
+      } else {
+        vSrc.start(now + Math.abs(vocalPos), 0);
       }
+      activeVocalSrc = vSrc;
+    }
 
-      async function populateMicList(selectedId = null) {
-        const devices = await navigator.mediaDevices.enumerateDevices();
-        const inputs = devices.filter((d) => d.kind === 'audioinput');
-        const sel = $('micSelect');
-        const prev = selectedId || sel.value;
-        sel.innerHTML = '';
-        inputs.forEach((d, i) => {
-          const opt = document.createElement('option');
-          opt.value = d.deviceId;
-          opt.textContent = d.label || `Audio Input ${i + 1}`;
-          sel.appendChild(opt);
-        });
-        if (prev && [...sel.options].some((o) => o.value === prev)) {
-          sel.value = prev;
-        }
+    // 2. Backing Track with Pocket Mixing
+    if (backingBuffer) {
+      const bSrc = ctx.createBufferSource();
+      bSrc.buffer = backingBuffer;
+      activePocketEq = ctx.createBiquadFilter();
+      activePocketEq.type = 'peaking';
+      activePocketEq.frequency.value = 2500;
+      activePocketEq.Q.value = 1.4;
+      activePocketEq.gain.value = params.pocketOn ? params.pocketDepth : 0;
+
+      activeBackingGain = ctx.createGain();
+      activeBackingGain.gain.value = (soloVocal || muteMusic) ? 0 : dbToLin(params.backingVol);
+
+      bSrc.connect(activePocketEq);
+      activePocketEq.connect(activeBackingGain);
+      activeBackingGain.connect(ctx.destination);
+
+      if (playOffset < backingBuffer.duration) {
+        bSrc.start(now, playOffset);
       }
+      activeBackingSrc = bSrc;
+    }
 
-      // ---------- Live Meters, Noise Gate Follower & Dual Waveform Loop ----------
-      let peakHold = 0;
-      let peakHoldDecay = 0;
+    isPlaying = true;
+    updatePlayButtons();
+  }
 
-      function startMetersLoop() {
-        const vuCanvas = $('vuCanvas');
-        const vuCtx = vuCanvas.getContext('2d');
-        const waveCanvas = $('waveCanvas');
-        const waveCtx = waveCanvas.getContext('2d');
-        const timeBuf = new Float32Array(inputAnalyser.fftSize);
-        const gateBuf = new Float32Array(512);
+  function stopPlayback(updateOffset = true) {
+    if (isPlaying && updateOffset && audioCtx) {
+      playOffset = Math.min(getTotalDuration(), Math.max(0, audioCtx.currentTime - playStartCtxTime));
+    }
+    if (activeVocalSrc) { try { activeVocalSrc.stop(); activeVocalSrc.disconnect(); } catch(e){} activeVocalSrc = null; }
+    if (activeBackingSrc) { try { activeBackingSrc.stop(); activeBackingSrc.disconnect(); } catch(e){} activeBackingSrc = null; }
+    if (liveChain) {
+      if (liveChain.lfo) { try { liveChain.lfo.stop(); } catch(e){} }
+      try { liveChain.output.disconnect(); } catch(e){}
+      liveChain = null;
+    }
+    activeBackingGain = null;
+    activePocketEq = null;
+    isPlaying = false;
+    updatePlayButtons();
+    $('grFill').style.width = '0%';
+    $('grText').textContent = '0.0 dB';
+  }
 
-        function loop() {
-          requestAnimationFrame(loop);
+  function updatePlayButtons() {
+    $('btnPlay').textContent = isPlaying ? '⏸ Pause' : '▶ Play';
+    $('btnMiniPlay').textContent = isPlaying ? '⏸' : '▶️';
+  }
 
-          // 1. Input VU Meter (RMS + Peak Hold)
-          inputAnalyser.getFloatTimeDomainData(timeBuf);
-          let sumSq = 0;
-          let peak = 0;
-          for (let i = 0; i < timeBuf.length; i++) {
-            const v = Math.abs(timeBuf[i]);
-            sumSq += v * v;
-            if (v > peak) peak = v;
-          }
-          const rms = Math.sqrt(sumSq / timeBuf.length);
-          const db = rms > 0.00001 ? 20 * Math.log10(rms) : -100;
-          $('valInputDb').textContent = db <= -60 ? '-∞ dB' : `${db.toFixed(1)} dB`;
+  $('btnPlay').addEventListener('click', () => isPlaying ? stopPlayback() : startPlayback());
+  $('btnMiniPlay').addEventListener('click', () => isPlaying ? stopPlayback() : startPlayback());
 
-          if (peak >= peakHold) {
-            peakHold = peak;
-            peakHoldDecay = 25;
-          } else if (peakHoldDecay > 0) {
-            peakHoldDecay--;
-          } else {
-            peakHold = Math.max(0, peakHold - 0.025);
-          }
+  $('btnRewind').addEventListener('click', () => {
+    const wasPlaying = isPlaying;
+    stopPlayback(false);
+    playOffset = 0;
+    updateTimeDisplays();
+    drawTimeline();
+    if (wasPlaying) startPlayback();
+  });
 
-          const pct = Math.min(100, Math.round(peak * 110));
-          $('topVuBar').style.width = `${pct}%`;
+  function toggleFX() {
+    fxEnabled = !fxEnabled;
+    const btn = $('btnFxToggle');
+    const mBtn = $('btnMiniFx');
+    if (fxEnabled) {
+      btn.classList.remove('raw');
+      btn.innerHTML = '<span>FX ON</span><span style="font-size:9px;opacity:0.8;">A/B</span>';
+      mBtn.textContent = 'FX ON';
+      mBtn.style.borderColor = 'var(--gold)'; mBtn.style.color = 'var(--gold)';
+      showToast('Cinema FX ON');
+    } else {
+      btn.classList.add('raw');
+      btn.innerHTML = '<span>RAW</span><span style="font-size:9px;opacity:0.8;">DRY</span>';
+      mBtn.textContent = 'RAW';
+      mBtn.style.borderColor = '#64748b'; mBtn.style.color = '#94a3b8';
+      showToast('RAW Dry Vocal (Compare Mode)');
+    }
+    if (isPlaying) {
+      const pos = audioCtx.currentTime - playStartCtxTime;
+      playOffset = Math.max(0, pos);
+      startPlayback();
+    }
+    updateLiveMonitorRouting();
+  }
+  $('btnFxToggle').addEventListener('click', toggleFX);
+  $('btnMiniFx').addEventListener('click', toggleFX);
 
-          const clipLed = $('topClipLed');
-          if (peak >= 0.96) {
-            clipLed.className = 'px-1.5 py-0.5 rounded text-[9px] font-bold bg-red-600 text-white border border-red-300 shadow-[0_0_10px_#ef4444]';
-          } else {
-            clipLed.className = 'px-1.5 py-0.5 rounded text-[9px] font-bold bg-slate-800 text-slate-500 border border-slate-700';
-          }
+  // ================= AUTO-BOOST, FILE LOADS & CONTROLS =================
+  $('btnAutoBoost').addEventListener('click', () => {
+    if (!vocalBuffer) { showToast('No vocal recorded yet!'); return; }
+    const ch = vocalBuffer.getChannelData(0);
+    let maxPeak = 0;
+    for (let i = 0; i < ch.length; i++) {
+      const a = Math.abs(ch[i]);
+      if (a > maxPeak) maxPeak = a;
+    }
+    if (maxPeak < 0.0005) { showToast('Vocal track is silent.'); return; }
+    const gain = 0.88 / maxPeak;
+    for (let i = 0; i < ch.length; i++) ch[i] = Math.max(-0.98, Math.min(0.98, ch[i] * gain));
+    drawTimeline();
+    showToast(`⚡ Vocal boosted cleanly (${(20*Math.log10(gain)).toFixed(1)} dB)!`);
+  });
 
-          // Draw VU Canvas
-          const vw = vuCanvas.clientWidth || 300;
-          const vh = vuCanvas.clientHeight || 20;
-          if (vuCanvas.width !== vw) vuCanvas.width = vw;
-          if (vuCanvas.height !== vh) vuCanvas.height = vh;
-          vuCtx.fillStyle = '#07090E';
-          vuCtx.fillRect(0, 0, vw, vh);
+  $('btnClearVocal').addEventListener('click', () => {
+    stopPlayback(false);
+    vocalBuffer = null;
+    playOffset = 0;
+    $('vocalDurBadge').textContent = 'Vocal: 00:00';
+    updateTimeDisplays();
+    drawTimeline();
+    showToast('Vocal track cleared.');
+  });
 
-          const grad = vuCtx.createLinearGradient(0, 0, vw, 0);
-          grad.addColorStop(0, '#10B981');
-          grad.addColorStop(0.65, '#F5B041');
-          grad.addColorStop(0.9, '#EF4444');
-          vuCtx.fillStyle = grad;
-          vuCtx.fillRect(0, 0, Math.min(vw, rms * 2.2 * vw), vh);
+  $('btnLoadKaraoke').addEventListener('click', () => $('fileKaraoke').click());
+  $('fileKaraoke').addEventListener('change', async e => {
+    const f = e.target.files[0]; if (!f) return;
+    try {
+      const ctx = ensureAudioCtx();
+      const arr = await f.arrayBuffer();
+      backingBuffer = await ctx.decodeAudioData(arr);
+      $('karaokeName').textContent = `🎵 ${f.name} (${formatShort(backingBuffer.duration)})`;
+      updateTimeDisplays();
+      drawTimeline();
+      showToast('Karaoke track loaded!');
+    } catch (err) { showToast('Could not decode audio file.'); }
+    e.target.value = '';
+  });
 
-          // Peak Hold Bar
-          vuCtx.fillStyle = '#FFFFFF';
-          vuCtx.fillRect(Math.min(vw - 3, peakHold * vw), 0, 3, vh);
+  $('btnUploadVocal').addEventListener('click', () => $('fileVocal').click());
+  $('fileVocal').addEventListener('change', async e => {
+    const f = e.target.files[0]; if (!f) return;
+    try {
+      const ctx = ensureAudioCtx();
+      const arr = await f.arrayBuffer();
+      vocalBuffer = await ctx.decodeAudioData(arr);
+      $('vocalDurBadge').textContent = `✅ Vocal: ${formatShort(vocalBuffer.duration)}`;
+      playOffset = 0;
+      updateTimeDisplays();
+      drawTimeline();
+      showToast('Vocal file imported! Try Cinema FX now.');
+    } catch (err) { showToast('Could not decode vocal file.'); }
+    e.target.value = '';
+  });
 
-          // 2. Real-Time Noise Gate Envelope Follower
-          if (liveVocalChain && liveVocalChain.gateAnalyser) {
-            if (params.gateOn && !isFxBypassed) {
-              liveVocalChain.gateAnalyser.getFloatTimeDomainData(gateBuf);
-              let gSum = 0;
-              for (let i = 0; i < gateBuf.length; i++) gSum += gateBuf[i] * gateBuf[i];
-              const gRms = Math.sqrt(gSum / gateBuf.length);
-              const isOpen = gRms >= dbToGain(params.gateThreshDb);
-              liveVocalChain.gateGain.gain.setTargetAtTime(isOpen ? 1.0 : 0.06, audioCtx.currentTime, 0.025);
-              $('gateIndicator').className = isOpen
-                ? 'w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]'
-                : 'w-2.5 h-2.5 rounded-full bg-slate-600';
-            } else {
-              liveVocalChain.gateGain.gain.setTargetAtTime(1.0, audioCtx.currentTime, 0.02);
-              $('gateIndicator').className = 'w-2.5 h-2.5 rounded-full bg-emerald-400';
-            }
-          }
+  $('btnCountToggle').addEventListener('click', () => {
+    useCountdown = !useCountdown;
+    $('btnCountToggle').textContent = useCountdown ? '⏱️ 3-2-1: ON' : '⏱️ 3-2-1: OFF';
+    $('btnCountToggle').classList.toggle('btn-active-gold', useCountdown);
+  });
 
-          // 3. Live Compressor Gain Reduction Meter
-          if (liveVocalChain && liveVocalChain.comp) {
-            const gr = Math.abs(liveVocalChain.comp.reduction || 0);
-            $('grBar').style.width = `${Math.min(100, gr * 5.5)}%`;
-            $('valGr').textContent = `-${gr.toFixed(1)} dB`;
-          }
+  $('btnSoloVocal').addEventListener('click', () => {
+    soloVocal = !soloVocal;
+    $('btnSoloVocal').classList.toggle('btn-active-gold', soloVocal);
+    updateLiveFXNodes();
+  });
 
-          // 4. Dual Waveform & Playhead
-          drawDualWaveform(waveCanvas, waveCtx);
-        }
-        loop();
+  $('btnMuteMusic').addEventListener('click', () => {
+    muteMusic = !muteMusic;
+    $('btnMuteMusic').classList.toggle('btn-active-red', muteMusic);
+    updateLiveFXNodes();
+  });
+
+  // ================= PRESETS & SLIDER BINDINGS =================
+  function syncUIFromParams() {
+    $('slDoublerMix').value = params.doublerMix; $('valDoublerMix').textContent = `${params.doublerMix}%`;
+    $('slDoublerSpread').value = params.doublerSpread; $('valDoublerSpread').textContent = `${params.doublerSpread} ms`;
+    $('slReverbMix').value = params.reverbMix; $('valReverbMix').textContent = `${params.reverbMix}%`;
+    $('slReverbDecay').value = params.reverbDecay; $('valReverbDecay').textContent = `${params.reverbDecay.toFixed(1)} s`;
+    $('slReverbTone').value = params.reverbTone; $('valReverbTone').textContent = `${params.reverbTone} Hz`;
+    $('slEchoMix').value = params.echoMix; $('valEchoMix').textContent = `${params.echoMix}%`;
+    $('slEchoTime').value = params.echoTime; $('valEchoTime').textContent = `${params.echoTime} ms`;
+    $('slEchoFb').value = params.echoFb; $('valEchoFb').textContent = `${params.echoFb}%`;
+    $('slTube').value = params.tube; $('valTube').textContent = `${params.tube}%`;
+    $('slLowCut').value = params.lowCut; $('valLowCut').textContent = `${params.lowCut} Hz`;
+    $('slEqWarmth').value = params.eqWarmth; $('valEqWarmth').textContent = `${params.eqWarmth >= 0 ? '+' : ''}${params.eqWarmth.toFixed(1)} dB`;
+    $('slEqPresence').value = params.eqPresence; $('valEqPresence').textContent = `${params.eqPresence >= 0 ? '+' : ''}${params.eqPresence.toFixed(1)} dB`;
+    $('slEqAir').value = params.eqAir; $('valEqAir').textContent = `${params.eqAir >= 0 ? '+' : ''}${params.eqAir.toFixed(1)} dB`;
+    $('slDeess').value = params.deess; $('valDeess').textContent = `${params.deess}%`;
+    $('chkGate').checked = params.gateOn;
+    $('slGateThresh').value = params.gateThresh; $('valGateThresh').textContent = `${params.gateThresh} dB`;
+    $('slCompThresh').value = params.compThresh; $('valCompThresh').textContent = `${params.compThresh} dB`;
+    $('slCompRatio').value = params.compRatio; $('valCompRatio').textContent = `${params.compRatio.toFixed(1)}:1`;
+    $('slCompGain').value = params.compGain; $('valCompGain').textContent = `+${params.compGain.toFixed(1)} dB`;
+    $('slVocalVol').value = params.vocalVol; $('valVocalVol').textContent = `${params.vocalVol >= 0 ? '+' : ''}${params.vocalVol.toFixed(1)} dB`;
+    $('selMaster').value = params.masterMode;
+    $('activePresetBanner').textContent = params.presetName;
+  }
+
+  function applyPreset(key) {
+    let data = PRESETS[key];
+    if (key === 'custom') {
+      try { data = JSON.parse(localStorage.getItem('cvsp_custom_preset')); } catch(e){}
+    }
+    if (!data) return;
+    Object.assign(params, data);
+    syncUIFromParams();
+    document.querySelectorAll('.preset-card').forEach(c => c.classList.toggle('active', c.dataset.preset === key));
+    if (isPlaying && liveChain && !liveChain.bypass && liveChain.nodes.convolver) {
+      liveChain.nodes.convolver.buffer = getReverbIR(audioCtx, params.reverbDecay);
+    }
+    updateLiveFXNodes();
+    showToast(`Preset: ${params.presetName}`);
+  }
+
+  document.querySelectorAll('.preset-card').forEach(c => {
+    c.addEventListener('click', () => applyPreset(c.dataset.preset));
+  });
+
+  $('btnSavePreset').addEventListener('click', () => {
+    const saveObj = { ...params, presetName: '⭐ My Saved Preset' };
+    localStorage.setItem('cvsp_custom_preset', JSON.stringify(saveObj));
+    $('btnLoadCustomPreset').style.display = 'block';
+    showToast('⭐ Your custom preset saved!');
+  });
+  if (localStorage.getItem('cvsp_custom_preset')) {
+    $('btnLoadCustomPreset').style.display = 'block';
+  }
+
+  function bindRange(id, prop, fmt, rebuildReverb = false) {
+    $(id).addEventListener('input', e => {
+      params[prop] = parseFloat(e.target.value);
+      $(id.replace('sl', 'val')).textContent = fmt(params[prop]);
+      if (rebuildReverb && isPlaying && liveChain && !liveChain.bypass && liveChain.nodes.convolver) {
+        liveChain.nodes.convolver.buffer = getReverbIR(audioCtx, params.reverbDecay);
       }
+      updateLiveFXNodes();
+    });
+  }
 
-      // ---------- Dual Waveform Renderer ----------
-      function getTotalDuration() {
-        const b = backingBuffer ? backingBuffer.duration : 0;
-        const v = vocalBuffer ? vocalBuffer.duration : 0;
-        return Math.max(b, v, 1);
+  bindRange('slDoublerMix', 'doublerMix', v => `${v}%`);
+  bindRange('slDoublerSpread', 'doublerSpread', v => `${v} ms`);
+  bindRange('slReverbMix', 'reverbMix', v => `${v}%`);
+  bindRange('slReverbDecay', 'reverbDecay', v => `${v.toFixed(1)} s`, true);
+  bindRange('slReverbTone', 'reverbTone', v => `${v} Hz`);
+  bindRange('slEchoMix', 'echoMix', v => `${v}%`);
+  bindRange('slEchoTime', 'echoTime', v => `${v} ms`);
+  bindRange('slEchoFb', 'echoFb', v => `${v}%`);
+  bindRange('slTube', 'tube', v => `${v}%`);
+  bindRange('slLowCut', 'lowCut', v => `${v} Hz`);
+  bindRange('slEqWarmth', 'eqWarmth', v => `${v>=0?'+':''}${v.toFixed(1)} dB`);
+  bindRange('slEqPresence', 'eqPresence', v => `${v>=0?'+':''}${v.toFixed(1)} dB`);
+  bindRange('slEqAir', 'eqAir', v => `${v>=0?'+':''}${v.toFixed(1)} dB`);
+  bindRange('slDeess', 'deess', v => `${v}%`);
+  bindRange('slGateThresh', 'gateThresh', v => `${v} dB`);
+  bindRange('slCompThresh', 'compThresh', v => `${v} dB`);
+  bindRange('slCompRatio', 'compRatio', v => `${v.toFixed(1)}:1`);
+  bindRange('slCompGain', 'compGain', v => `+${v.toFixed(1)} dB`);
+  bindRange('slVocalVol', 'vocalVol', v => `${v>=0?'+':''}${v.toFixed(1)} dB`);
+  bindRange('slBackingVol', 'backingVol', v => `${v>=0?'+':''}${v.toFixed(1)} dB`);
+  bindRange('slPocketDepth', 'pocketDepth', v => `${v.toFixed(1)} dB`);
+
+  $('chkGate').addEventListener('change', e => {
+    params.gateOn = e.target.checked;
+    if (isPlaying) { playOffset = Math.max(0, audioCtx.currentTime - playStartCtxTime); startPlayback(); }
+  });
+  $('selMaster').addEventListener('change', e => { params.masterMode = e.target.value; updateLiveFXNodes(); });
+  $('chkPocket').addEventListener('change', e => { params.pocketOn = e.target.checked; updateLiveFXNodes(); });
+
+  $('slMicGain').addEventListener('input', e => {
+    params.micGain = parseFloat(e.target.value);
+    $('valMicGain').textContent = `${params.micGain.toFixed(2)}x`;
+    if (micGainNode) micGainNode.gain.value = params.micGain;
+  });
+  $('chkRawMode').addEventListener('change', async e => {
+    params.rawMode = e.target.checked;
+    if (micStream && !isRecording) { releaseMicStream(); await openMicStream(); }
+  });
+  $('chkMonitor').addEventListener('change', e => {
+    params.monitorOn = e.target.checked;
+    updateLiveMonitorRouting();
+  });
+
+  function setLatency(ms) {
+    params.latencyMs = Math.max(-300, Math.min(300, ms));
+    $('slLatency').value = params.latencyMs;
+    $('valLatency').textContent = `${params.latencyMs > 0 ? '+' : ''}${params.latencyMs} ms`;
+  }
+  $('slLatency').addEventListener('input', e => setLatency(parseInt(e.target.value, 10)));
+  $('btnLatMinus').addEventListener('click', () => setLatency(params.latencyMs - 10));
+  $('btnLatPlus').addEventListener('click', () => setLatency(params.latencyMs + 10));
+
+  // ================= WAVEFORM CANVAS & SEEK =================
+  const canvas = $('waveCanvas');
+  const ctx2d = canvas.getContext('2d');
+
+  function resizeCanvas() {
+    const rect = $('waveBox').getBoundingClientRect();
+    if (!rect.width) return;
+    const dpr = window.devicePixelRatio || 1;
+    canvas.width = Math.floor(rect.width * dpr);
+    canvas.height = Math.floor(rect.height * dpr);
+    ctx2d.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  window.addEventListener('resize', () => { resizeCanvas(); drawTimeline(); });
+
+  function drawBufferWave(buf, yCenter, halfH, color) {
+    if (!buf) return;
+    const w = canvas.width / (window.devicePixelRatio || 1);
+    const data = buf.getChannelData(0);
+    const totalDur = Math.max(getTotalDuration(), 0.01);
+    const drawW = w * (buf.duration / totalDur);
+    const step = Math.max(1, Math.floor(data.length / Math.max(1, drawW)));
+
+    ctx2d.fillStyle = color;
+    for (let x = 0; x < drawW; x++) {
+      let min = 1, max = -1;
+      const start = Math.floor((x / drawW) * data.length);
+      for (let j = 0; j < step && start + j < data.length; j++) {
+        const v = data[start + j];
+        if (v < min) min = v;
+        if (v > max) max = v;
       }
+      const amp = Math.max(Math.abs(min), Math.abs(max));
+      const h = Math.max(1, amp * halfH);
+      ctx2d.fillRect(x, yCenter - h, 1.2, h * 2);
+    }
+  }
 
-      function drawDualWaveform(canvas, ctx) {
-        const w = canvas.clientWidth || 320;
-        const h = canvas.clientHeight || 128;
-        if (canvas.width !== w) canvas.width = w;
-        if (canvas.height !== h) canvas.height = h;
+  function drawTimeline() {
+    const dpr = window.devicePixelRatio || 1;
+    const w = canvas.width / dpr;
+    const h = canvas.height / dpr;
+    if (!w || !h) return;
 
-        ctx.fillStyle = '#07090E';
-        ctx.fillRect(0, 0, w, h);
+    ctx2d.fillStyle = '#070b13';
+    ctx2d.fillRect(0, 0, w, h);
 
-        // Center divider
-        ctx.strokeStyle = '#1E2538';
-        ctx.beginPath();
-        ctx.moveTo(0, h / 2);
-        ctx.lineTo(w, h / 2);
-        ctx.stroke();
+    // Center divider
+    ctx2d.strokeStyle = 'rgba(148,163,184,0.16)';
+    ctx2d.beginPath(); ctx2d.moveTo(0, h / 2); ctx2d.lineTo(w, h / 2); ctx2d.stroke();
 
-        const totalDur = getTotalDuration();
+    // Backing (Top half - Cyan)
+    drawBufferWave(backingBuffer, h * 0.28, h * 0.20, 'rgba(34,211,238,0.8)');
 
-        // Backing Track Waveform (Top Half - Cyan)
-        if (backingBuffer) {
-          drawBufferHalf(ctx, backingBuffer, w, h * 0.46, h * 0.25, '#22D3EE', totalDur);
+    // Vocal (Bottom half - Gold or Live Red)
+    if (isRecording && recordedChunks.length) {
+      ctx2d.fillStyle = 'rgba(239,68,68,0.85)';
+      const maxBars = Math.floor(w / 3);
+      const startIdx = Math.max(0, recordedChunks.length - maxBars);
+      for (let i = startIdx; i < recordedChunks.length; i++) {
+        const chunk = recordedChunks[i];
+        let pk = 0;
+        for (let j = 0; j < chunk.length; j += 16) {
+          const a = Math.abs(chunk[j]); if (a > pk) pk = a;
         }
-
-        // Recorded Vocal Waveform (Bottom Half - Gold) OR Live Scrolling Input
-        if (isRecording) {
-          ctx.fillStyle = '#EF4444';
-          const barW = w / liveWaveRing.length;
-          for (let i = 0; i < liveWaveRing.length; i++) {
-            const amp = Math.min(1, liveWaveRing[i] * 1.4) * (h * 0.42);
-            ctx.fillRect(i * barW, h * 0.75 - amp / 2, Math.max(1, barW - 0.5), Math.max(2, amp));
-          }
-        } else if (vocalBuffer) {
-          drawBufferHalf(ctx, vocalBuffer, w, h * 0.46, h * 0.75, '#F5B041', totalDur);
-        }
-
-        // Playhead
-        let curr = playOffset;
-        if (isPlaying || isRecording) {
-          curr = audioCtx ? audioCtx.currentTime - playStartTime : 0;
-          if (isPlaying && curr >= totalDur) {
-            stopPlayback();
-            playOffset = 0;
-            curr = 0;
-          }
-        }
-        $('timeCurrent').textContent = formatTime(curr);
-        $('timeTotal').textContent = formatTime(totalDur);
-
-        const px = Math.min(w, Math.max(0, (curr / totalDur) * w));
-        ctx.strokeStyle = isRecording ? '#EF4444' : '#FFFFFF';
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.moveTo(px, 0);
-        ctx.lineTo(px, h);
-        ctx.stroke();
+        const bh = Math.max(2, pk * (h * 0.22));
+        const x = ((i - startIdx) / Math.max(1, maxBars)) * w;
+        ctx2d.fillRect(x, h * 0.74 - bh, 2, bh * 2);
       }
+    } else {
+      drawBufferWave(vocalBuffer, h * 0.74, h * 0.22, 'rgba(245,158,11,0.92)');
+    }
 
-      function drawBufferHalf(ctx, buffer, w, maxH, centerY, color, totalDur) {
-        const data = buffer.getChannelData(0);
-        const drawW = Math.min(w, (buffer.duration / totalDur) * w);
-        const step = Math.max(1, Math.floor(data.length / drawW));
-        ctx.fillStyle = color;
-        for (let x = 0; x < drawW; x += 2) {
-          const start = x * step;
-          let max = 0;
-          for (let j = 0; j < step && start + j < data.length; j += 4) {
-            const v = Math.abs(data[start + j]);
-            if (v > max) max = v;
-          }
-          const barH = Math.max(1.5, max * maxH);
-          ctx.fillRect(x, centerY - barH / 2, 1.5, barH);
-        }
+    // Playhead
+    const dur = getTotalDuration();
+    if (dur > 0 && !isRecording) {
+      const cur = isPlaying && audioCtx ? Math.min(dur, Math.max(0, audioCtx.currentTime - playStartCtxTime)) : playOffset;
+      const px = (cur / dur) * w;
+      ctx2d.strokeStyle = '#ffffff';
+      ctx2d.lineWidth = 2;
+      ctx2d.beginPath(); ctx2d.moveTo(px, 0); ctx2d.lineTo(px, h); ctx2d.stroke();
+    }
+  }
+
+  function seekToRatio(ratio) {
+    const dur = getTotalDuration();
+    if (dur <= 0 || isRecording) return;
+    playOffset = Math.max(0, Math.min(dur, ratio * dur));
+    updateTimeDisplays();
+    drawTimeline();
+    if (isPlaying) startPlayback();
+  }
+
+  $('waveBox').addEventListener('pointerdown', e => {
+    const rect = $('waveBox').getBoundingClientRect();
+    seekToRatio((e.clientX - rect.left) / rect.width);
+  });
+
+  $('miniSeek').addEventListener('input', e => {
+    seekToRatio(parseFloat(e.target.value) / 100);
+  });
+
+  function updateTimeDisplays() {
+    const dur = getTotalDuration();
+    const cur = isRecording && audioCtx
+      ? (audioCtx.currentTime - recordStartTime)
+      : (isPlaying && audioCtx ? Math.min(dur, Math.max(0, audioCtx.currentTime - playStartCtxTime)) : playOffset);
+
+    $('curTimeLabel').textContent = formatTime(cur);
+    $('totTimeLabel').textContent = formatTime(dur);
+    $('miniTime').textContent = `${formatShort(cur)} / ${formatShort(dur)}`;
+    if (dur > 0) $('miniSeek').value = (cur / dur) * 100;
+    else $('miniSeek').value = 0;
+
+    if (isRecording) {
+      $('vocalDurBadge').textContent = `🔴 Rec: ${formatShort(cur)}`;
+    }
+  }
+
+  // ================= ANIMATION LOOP (METERS + PLAYHEAD) =================
+  const meterBuf = new Float32Array(1024);
+  function loop() {
+    // Live Mic Meter
+    if (micAnalyser && micStream && micStream.active) {
+      micAnalyser.getFloatTimeDomainData(meterBuf);
+      let sum = 0, pk = 0;
+      for (let i = 0; i < meterBuf.length; i++) {
+        const v = meterBuf[i];
+        sum += v * v;
+        const a = Math.abs(v);
+        if (a > pk) pk = a;
       }
+      const rms = Math.sqrt(sum / meterBuf.length);
+      const db = rms > 0.00001 ? 20 * Math.log10(rms) : -100;
+      const pct = Math.max(0, Math.min(100, ((db + 60) / 60) * 100));
+      $('meterFill').style.width = `${pct}%`;
+      $('meterDb').textContent = db <= -60 ? '-∞ dB' : `${db.toFixed(1)} dB`;
 
-      // Tap / Click to Seek on Waveform
-      $('waveCanvas').addEventListener('pointerdown', (e) => {
-        if (isRecording) return;
-        const rect = e.target.getBoundingClientRect();
-        const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
-        playOffset = ratio * getTotalDuration();
-        if (isPlaying) startPlayback();
-      });
-
-      // ---------- 3-2-1 Synthesized Metronome Count-In ----------
-      async function runCountIn() {
-        await ensureAudioCtx();
-        const overlay = $('countdownOverlay');
-        const numEl = $('countdownNum');
-        overlay.classList.remove('hidden');
-
-        for (let n = 3; n >= 1; n--) {
-          numEl.textContent = n;
-          const osc = audioCtx.createOscillator();
-          const g = audioCtx.createGain();
-          osc.frequency.value = n === 1 ? 1320 : 880;
-          g.gain.setValueAtTime(0.25, audioCtx.currentTime);
-          g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.14);
-          osc.connect(g);
-          g.connect(audioCtx.destination);
-          osc.start();
-          osc.stop(audioCtx.currentTime + 0.15);
-          await new Promise((r) => setTimeout(r, 750));
-        }
-        overlay.classList.add('hidden');
+      if (pct >= peakHold) {
+        peakHold = pct;
+        peakHoldTimer = 24;
+      } else if (peakHoldTimer > 0) {
+        peakHoldTimer--;
+      } else {
+        peakHold = Math.max(0, peakHold - 1.5);
       }
+      $('meterPeak').style.left = `${Math.min(99, peakHold)}%`;
 
-      // ---------- Start / Stop Lossless PCM Recording ----------
-      async function startRecording() {
-        if (!micStream) {
-          await connectMicrophone($('micSelect').value || null);
-          if (!micStream) return;
-        }
-        stopPlayback();
+      if (pk > 0.96) {
+        $('clipBadge').classList.add('active');
+        clearTimeout(clipTimeout);
+        clipTimeout = setTimeout(() => $('clipBadge').classList.remove('active'), 900);
+      }
+    }
 
-        if ($('chkCountIn').checked) {
-          await runCountIn();
-        }
+    // Live Compressor GR Meter
+    if (isPlaying && liveChain && !liveChain.bypass && liveChain.nodes.comp) {
+      const red = Math.abs(liveChain.nodes.comp.reduction || 0);
+      $('grFill').style.width = `${Math.min(100, (red / 18) * 100)}%`;
+      $('grText').textContent = `-${red.toFixed(1)} dB`;
+    }
 
-        await ensureAudioCtx();
-        updateLiveDSP();
-
-        pcmChunks = [];
-        pcmTotalLength = 0;
-        liveWaveRing.fill(0);
+    // Playhead / Recording update
+    if (isPlaying) {
+      const dur = getTotalDuration();
+      const cur = audioCtx.currentTime - playStartCtxTime;
+      if (cur >= dur) {
+        stopPlayback(false);
         playOffset = 0;
-
-        // Play backing track while recording if loaded
-        if (backingBuffer && !isMuteBacking && !isSoloVocal) {
-          activeBackingSrc = audioCtx.createBufferSource();
-          activeBackingSrc.buffer = backingBuffer;
-          activeBackingSrc.connect(liveBackingPocketEq);
-          activeBackingSrc.start(0, 0);
-        }
-
-        isRecording = true;
-        playStartTime = audioCtx.currentTime;
-        $('btnRecord').classList.add('rec-active');
-        $('lblRecord').textContent = 'Stop (ఆపండి)';
-        showToast('⏺️ Recording Lossless PCM Vocal...');
       }
+      updateTimeDisplays();
+      drawTimeline();
+    } else if (isRecording) {
+      updateTimeDisplays();
+      drawTimeline();
+    }
 
-      function stopRecording() {
-        if (!isRecording) return;
-        isRecording = false;
-        $('btnRecord').classList.remove('rec-active');
-        $('lblRecord').textContent = 'Record (రికార్డ్)';
+    animId = requestAnimationFrame(loop);
+  }
 
-        if (activeBackingSrc) {
-          try { activeBackingSrc.stop(); } catch (_) {}
-          activeBackingSrc = null;
-        }
+  // ================= LOSSLESS 16-BIT STEREO WAV EXPORT =================
+  function encodeWav16(audioBuffer) {
+    const numCh = 2;
+    const sr = audioBuffer.sampleRate;
+    const len = audioBuffer.length;
+    const dataBytes = len * numCh * 2;
+    const buf = new ArrayBuffer(44 + dataBytes);
+    const view = new DataView(buf);
 
-        if (pcmTotalLength > 0 && audioCtx) {
-          const buf = audioCtx.createBuffer(1, pcmTotalLength, audioCtx.sampleRate);
-          const chData = buf.getChannelData(0);
-          let offset = 0;
-          for (const chunk of pcmChunks) {
-            chData.set(chunk, offset);
-            offset += chunk.length;
-          }
-          vocalBuffer = buf;
-          $('vocalTakeBadge').textContent = `✅ Vocal: ${formatTime(vocalBuffer.duration)}`;
-          playOffset = 0;
-          showToast('🎉 Lossless Vocal Captured! Tap Play to audition FX.');
-        }
+    const writeStr = (off, s) => { for (let i = 0; i < s.length; i++) view.setUint8(off + i, s.charCodeAt(i)); };
+    writeStr(0, 'RIFF');
+    view.setUint32(4, 36 + dataBytes, true);
+    writeStr(8, 'WAVE');
+    writeStr(12, 'fmt ');
+    view.setUint32(16, 16, true);
+    view.setUint16(20, 1, true); // PCM
+    view.setUint16(22, numCh, true);
+    view.setUint32(24, sr, true);
+    view.setUint32(28, sr * numCh * 2, true);
+    view.setUint16(32, numCh * 2, true);
+    view.setUint16(34, 16, true);
+    writeStr(36, 'data');
+    view.setUint32(40, dataBytes, true);
+
+    const chL = audioBuffer.getChannelData(0);
+    const chR = audioBuffer.numberOfChannels > 1 ? audioBuffer.getChannelData(1) : chL;
+    let offset = 44;
+    for (let i = 0; i < len; i++) {
+      const l = Math.max(-1, Math.min(1, chL[i]));
+      const r = Math.max(-1, Math.min(1, chR[i]));
+      view.setInt16(offset, l < 0 ? l * 0x8000 : l * 0x7FFF, true); offset += 2;
+      view.setInt16(offset, r < 0 ? r * 0x8000 : r * 0x7FFF, true); offset += 2;
+    }
+    return new Blob([view], { type: 'audio/wav' });
+  }
+
+  async function exportWav(includeBacking) {
+    if (!vocalBuffer && (!includeBacking || !backingBuffer)) {
+      showToast('Nothing to export! Record vocal first.');
+      return;
+    }
+    stopPlayback();
+    showToast('⏳ Rendering Studio 16-Bit Stereo WAV...');
+    const sr = (audioCtx && audioCtx.sampleRate) || 44100;
+    const baseDur = includeBacking ? getTotalDuration() : (vocalBuffer ? vocalBuffer.duration : 0);
+    const tailSec = fxEnabled ? Math.min(3.5, params.reverbDecay + 0.5) : 0.2;
+    const totalFrames = Math.ceil((baseDur + tailSec) * sr);
+
+    const offCtx = new OfflineAudioContext(2, totalFrames, sr);
+
+    if (vocalBuffer) {
+      let srcBuf = vocalBuffer;
+      if (fxEnabled && params.gateOn) {
+        srcBuf = applyNoiseGateBuffer(offCtx, vocalBuffer, params.gateThresh);
       }
+      const chain = buildVocalDSPChain(offCtx, params, !fxEnabled);
+      chain.output.connect(offCtx.destination);
+      const vSrc = offCtx.createBufferSource();
+      vSrc.buffer = srcBuf;
+      vSrc.connect(chain.input);
+      const latSec = includeBacking ? (params.latencyMs / 1000) : 0;
+      if (latSec >= 0) vSrc.start(latSec, 0);
+      else vSrc.start(0, Math.abs(latSec));
+    }
 
-      // ---------- Real-Time Post-Mix Playback ----------
-      async function startPlayback() {
-        if (!backingBuffer && !vocalBuffer) {
-          showToast('⚠️ Record a vocal or load a karaoke track first.');
-          return;
-        }
-        await ensureAudioCtx();
-        stopPlayback();
-        updateLiveDSP();
+    if (includeBacking && backingBuffer && !soloVocal && !muteMusic) {
+      const bSrc = offCtx.createBufferSource();
+      bSrc.buffer = backingBuffer;
+      const pEq = offCtx.createBiquadFilter();
+      pEq.type = 'peaking'; pEq.frequency.value = 2500; pEq.Q.value = 1.4;
+      pEq.gain.value = params.pocketOn ? params.pocketDepth : 0;
+      const bGain = offCtx.createGain();
+      bGain.gain.value = dbToLin(params.backingVol);
+      bSrc.connect(pEq); pEq.connect(bGain); bGain.connect(offCtx.destination);
+      bSrc.start(0, 0);
+    }
 
-        const now = audioCtx.currentTime + 0.04;
-        const offset = Math.max(0, playOffset);
+    const rendered = await offCtx.startRendering();
+    const blob = encodeWav16(rendered);
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = includeBacking ? 'Cinema_Vocal_Full_Mix.wav' : 'Cinema_Vocal_Processed.wav';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 5000);
+    showToast('✅ 16-Bit Stereo WAV Downloaded!');
+  }
 
-        if (backingBuffer && offset < backingBuffer.duration) {
-          activeBackingSrc = audioCtx.createBufferSource();
-          activeBackingSrc.buffer = backingBuffer;
-          activeBackingSrc.connect(liveBackingPocketEq);
-          activeBackingSrc.start(now, offset);
-        }
+  $('btnExportFull').addEventListener('click', () => exportWav(true));
+  $('btnExportVocal').addEventListener('click', () => exportWav(false));
 
-        if (vocalBuffer) {
-          const latSec = params.latencyMs / 1000;
-          let vStart = now;
-          let vOffset = offset - latSec;
-          if (vOffset < 0) {
-            vStart = now + Math.abs(vOffset);
-            vOffset = 0;
-          }
-          if (vOffset < vocalBuffer.duration) {
-            activeVocalSrc = audioCtx.createBufferSource();
-            activeVocalSrc.buffer = vocalBuffer;
-            activeVocalSrc.connect(liveVocalChain.input);
-            activeVocalSrc.start(vStart, vOffset);
-          }
-        }
-
-        isPlaying = true;
-        playStartTime = now - offset;
-        $('icoPlay').textContent = '⏸️';
-        $('lblPlay').textContent = 'Pause';
-      }
-
-      function stopPlayback() {
-        if (isPlaying && audioCtx) {
-          playOffset = Math.max(0, audioCtx.currentTime - playStartTime);
-        }
-        if (activeBackingSrc) {
-          try { activeBackingSrc.stop(); } catch (_) {}
-          activeBackingSrc.disconnect();
-          activeBackingSrc = null;
-        }
-        if (activeVocalSrc) {
-          try { activeVocalSrc.stop(); } catch (_) {}
-          activeVocalSrc.disconnect();
-          activeVocalSrc = null;
-        }
-        isPlaying = false;
-        $('icoPlay').textContent = '▶️';
-        $('lblPlay').textContent = 'Play';
-      }
-
-      // ---------- Lossless 16-Bit Stereo WAV Export (OfflineAudioContext) ----------
-      async function exportStudioWAV(includeBacking) {
-        if (!vocalBuffer && !(includeBacking && backingBuffer)) {
-          showToast('⚠️ Nothing to export! Record a vocal or load karaoke first.');
-          return;
-        }
-
-        const progWrap = $('exportProgressWrap');
-        const progBar = $('exportProgressBar');
-        const progPct = $('exportProgressPct');
-        progWrap.classList.remove('hidden');
-        progBar.style.width = '30%';
-        progPct.textContent = '30%';
-
-        try {
-          const sampleRate = 44100;
-          const latSec = params.latencyMs / 1000;
-          const vocalEnd = vocalBuffer ? vocalBuffer.duration + Math.max(0, latSec) + params.revDecay + 0.5 : 0;
-          const backingEnd = (includeBacking && backingBuffer) ? backingBuffer.duration : 0;
-          const totalDur = Math.max(vocalEnd, backingEnd, 1);
-
-          const offlineCtx = new OfflineAudioContext(2, Math.ceil(totalDur * sampleRate), sampleRate);
-          const masterBus = buildMasterBus(offlineCtx, params.masterMode, offlineCtx.destination);
-
-          if (includeBacking && backingBuffer && !isMuteBacking && !isSoloVocal) {
-            const bSrc = offlineCtx.createBufferSource();
-            bSrc.buffer = backingBuffer;
-            const pEq = offlineCtx.createBiquadFilter();
-            pEq.type = 'peaking';
-            pEq.frequency.value = 2500;
-            pEq.Q.value = 1.4;
-            pEq.gain.value = params.pocketMixOn ? params.pocketDepthDb : 0;
-            const bGain = offlineCtx.createGain();
-            bGain.gain.value = dbToGain(params.backingVolDb);
-            bSrc.connect(pEq);
-            pEq.connect(bGain);
-            bGain.connect(masterBus.input);
-            bSrc.start(0);
-          }
-
-          if (vocalBuffer) {
-            const vStart = latSec >= 0 ? latSec : 0;
-            const vOffset = latSec < 0 ? Math.min(Math.abs(latSec), vocalBuffer.duration) : 0;
-            const vChain = buildVocalDSPChain(offlineCtx, params, masterBus.input, true, vocalBuffer, vStart, vOffset);
-            const vSrc = offlineCtx.createBufferSource();
-            vSrc.buffer = vocalBuffer;
-            vSrc.connect(vChain.input);
-            vSrc.start(vStart, vOffset);
-          }
-
-          progBar.style.width = '70%';
-          progPct.textContent = '70%';
-
-          const rendered = await offlineCtx.startRendering();
-          const wavBlob = encodeWav16BitStereo(rendered);
-
-          progBar.style.width = '100%';
-          progPct.textContent = '100%';
-
-          const url = URL.createObjectURL(wavBlob);
-          const a = document.createElement('a');
-          a.href = url;
-          a.download = includeBacking ? 'Cinema_Vocal_Mix.wav' : 'Cinema_Vocal_Only.wav';
-          document.body.appendChild(a);
-          a.click();
-          a.remove();
-          setTimeout(() => {
-            URL.revokeObjectURL(url);
-            progWrap.classList.add('hidden');
-          }, 2500);
-
-          showToast(`✅ Downloaded: ${a.download}`);
-        } catch (err) {
-          console.error(err);
-          progWrap.classList.add('hidden');
-          showToast('❌ WAV Export failed.');
-        }
-      }
-
-      function encodeWav16BitStereo(buffer) {
-        const numCh = buffer.numberOfChannels;
-        const sr = buffer.sampleRate;
-        const len = buffer.length;
-        const blockAlign = numCh * 2;
-        const dataSize = len * blockAlign;
-        const ab = new ArrayBuffer(44 + dataSize);
-        const view = new DataView(ab);
-        const wr = (off, str) => { for (let i = 0; i < str.length; i++) view.setUint8(off + i, str.charCodeAt(i)); };
-
-        wr(0, 'RIFF');
-        view.setUint32(4, 36 + dataSize, true);
-        wr(8, 'WAVE');
-        wr(12, 'fmt ');
-        view.setUint32(16, 16, true);
-        view.setUint16(20, 1, true);
-        view.setUint16(22, numCh, true);
-        view.setUint32(24, sr, true);
-        view.setUint32(28, sr * blockAlign, true);
-        view.setUint16(32, blockAlign, true);
-        view.setUint16(34, 16, true);
-        wr(36, 'data');
-        view.setUint32(40, dataSize, true);
-
-        const ch0 = buffer.getChannelData(0);
-        const ch1 = numCh > 1 ? buffer.getChannelData(1) : ch0;
-        let off = 44;
-        for (let i = 0; i < len; i++) {
-          let s0 = Math.max(-1, Math.min(1, ch0[i]));
-          let s1 = Math.max(-1, Math.min(1, ch1[i]));
-          view.setInt16(off, s0 < 0 ? s0 * 0x8000 : s0 * 0x7FFF, true);
-          off += 2;
-          view.setInt16(off, s1 < 0 ? s1 * 0x8000 : s1 * 0x7FFF, true);
-          off += 2;
-        }
-        return new Blob([ab], { type: 'audio/wav' });
-      }
-
-      // ---------- UI Sync & Event Wiring ----------
-      function syncUIFromParams() {
-        $('chkGate').checked = params.gateOn;
-        $('fxGateThresh').value = params.gateThreshDb;
-        $('valGateThresh').textContent = `${params.gateThreshDb} dB`;
-
-        $('fxWarmth').value = params.warmth;
-        $('valWarmth').textContent = `${params.warmth}%`;
-
-        $('fxHpf').value = params.hpfHz;
-        $('valHpf').textContent = `${params.hpfHz} Hz`;
-
-        $('fxEqWarm').value = params.eqWarmDb;
-        $('valEqWarm').textContent = `${params.eqWarmDb > 0 ? '+' : ''}${params.eqWarmDb.toFixed(1)} dB`;
-
-        $('fxEqPres').value = params.eqPresDb;
-        $('valEqPres').textContent = `${params.eqPresDb > 0 ? '+' : ''}${params.eqPresDb.toFixed(1)} dB`;
-
-        $('fxEqAir').value = params.eqAirDb;
-        $('valEqAir').textContent = `${params.eqAirDb > 0 ? '+' : ''}${params.eqAirDb.toFixed(1)} dB`;
-
-        $('fxDeessAmt').value = params.deessAmt;
-        $('valDeessAmt').textContent = `${params.deessAmt}%`;
-
-        $('fxDeessFreq').value = params.deessFreq;
-        $('valDeessFreq').textContent = `${params.deessFreq} Hz`;
-
-        $('fxCompThresh').value = params.compThreshDb;
-        $('valCompThresh').textContent = `${params.compThreshDb} dB`;
-
-        $('fxCompRatio').value = params.compRatio;
-        $('valCompRatio').textContent = `${params.compRatio.toFixed(1)}:1`;
-
-        $('fxCompGain').value = params.compGainDb;
-        $('valCompGain').textContent = `+${params.compGainDb.toFixed(1)} dB`;
-
-        $('fxDoublerMix').value = params.doublerMix;
-        $('valDoublerMix').textContent = `${params.doublerMix}%`;
-
-        $('fxDoublerSpread').value = params.doublerSpreadMs;
-        $('valDoublerSpread').textContent = `${params.doublerSpreadMs} ms`;
-
-        $('fxRevMix').value = params.revMix;
-        $('valRevMix').textContent = `${params.revMix}%`;
-
-        $('fxRevDecay').value = params.revDecay;
-        $('valRevDecay').textContent = `${params.revDecay.toFixed(1)} s`;
-
-        $('fxRevTone').value = params.revToneHz;
-        $('valRevTone').textContent = `${params.revToneHz} Hz`;
-
-        $('fxDelMix').value = params.delMix;
-        $('valDelMix').textContent = `${params.delMix}%`;
-
-        $('fxDelTime').value = params.delTimeMs;
-        $('valDelTime').textContent = `${params.delTimeMs} ms`;
-
-        $('fxDelFb').value = params.delFb;
-        $('valDelFb').textContent = `${params.delFb}%`;
-
-        $('fxVocalVol').value = params.vocalVolDb;
-        $('valVocalVol').textContent = `${params.vocalVolDb > 0 ? '+' : ''}${params.vocalVolDb.toFixed(1)} dB`;
-
-        $('selMasterMode').value = params.masterMode;
-      }
-
-      function bindRange(id, key, valId, fmt) {
-        $(id).addEventListener('input', (e) => {
-          params[key] = Number(e.target.value);
-          $(valId).textContent = fmt(params[key]);
-          updateLiveDSP();
-        });
-      }
-
-      // Bind All Sliders
-      bindRange('rngBackingVol', 'backingVolDb', 'valBackingVol', (v) => `${v > 0 ? '+' : ''}${v.toFixed(1)} dB`);
-      bindRange('rngPocketDepth', 'pocketDepthDb', 'valPocketDepth', (v) => `${v.toFixed(1)} dB`);
-      bindRange('fxGateThresh', 'gateThreshDb', 'valGateThresh', (v) => `${v} dB`);
-      bindRange('fxWarmth', 'warmth', 'valWarmth', (v) => `${v}%`);
-      bindRange('fxHpf', 'hpfHz', 'valHpf', (v) => `${v} Hz`);
-      bindRange('fxEqWarm', 'eqWarmDb', 'valEqWarm', (v) => `${v > 0 ? '+' : ''}${v.toFixed(1)} dB`);
-      bindRange('fxEqPres', 'eqPresDb', 'valEqPres', (v) => `${v > 0 ? '+' : ''}${v.toFixed(1)} dB`);
-      bindRange('fxEqAir', 'eqAirDb', 'valEqAir', (v) => `${v > 0 ? '+' : ''}${v.toFixed(1)} dB`);
-      bindRange('fxDeessAmt', 'deessAmt', 'valDeessAmt', (v) => `${v}%`);
-      bindRange('fxDeessFreq', 'deessFreq', 'valDeessFreq', (v) => `${v} Hz`);
-      bindRange('fxCompThresh', 'compThreshDb', 'valCompThresh', (v) => `${v} dB`);
-      bindRange('fxCompRatio', 'compRatio', 'valCompRatio', (v) => `${v.toFixed(1)}:1`);
-      bindRange('fxCompGain', 'compGainDb', 'valCompGain', (v) => `+${v.toFixed(1)} dB`);
-      bindRange('fxDoublerMix', 'doublerMix', 'valDoublerMix', (v) => `${v}%`);
-      bindRange('fxDoublerSpread', 'doublerSpreadMs', 'valDoublerSpread', (v) => `${v} ms`);
-      bindRange('fxRevMix', 'revMix', 'valRevMix', (v) => `${v}%`);
-      bindRange('fxRevDecay', 'revDecay', 'valRevDecay', (v) => `${v.toFixed(1)} s`);
-      bindRange('fxRevTone', 'revToneHz', 'valRevTone', (v) => `${v} Hz`);
-      bindRange('fxDelMix', 'delMix', 'valDelMix', (v) => `${v}%`);
-      bindRange('fxDelTime', 'delTimeMs', 'valDelTime', (v) => `${v} ms`);
-      bindRange('fxDelFb', 'delFb', 'valDelFb', (v) => `${v}%`);
-      bindRange('fxVocalVol', 'vocalVolDb', 'valVocalVol', (v) => `${v > 0 ? '+' : ''}${v.toFixed(1)} dB`);
-
-      // Mic Controls
-      $('btnConnectMic').addEventListener('click', () => connectMicrophone($('micSelect').value || null));
-      $('micSelect').addEventListener('change', (e) => { if (e.target.value) connectMicrophone(e.target.value); });
-      $('chkRawMode').addEventListener('change', () => { if (micStream) connectMicrophone($('micSelect').value || null); });
-      $('chkLiveMonitor').addEventListener('change', (e) => {
-        if (monitorGainNode && audioCtx) {
-          monitorGainNode.gain.setTargetAtTime(e.target.checked ? 1.0 : 0.0, audioCtx.currentTime, 0.02);
-        }
-      });
-      $('rngMicGain').addEventListener('input', (e) => {
-        const v = Number(e.target.value);
-        $('valMicGain').textContent = `${v.toFixed(2)}x`;
-        if (micGainNode && audioCtx) micGainNode.gain.setTargetAtTime(v, audioCtx.currentTime, 0.02);
-      });
-
-      // Toggles & Selects
-      $('chkPocketMix').addEventListener('change', (e) => { params.pocketMixOn = e.target.checked; updateLiveDSP(); });
-      $('chkGate').addEventListener('change', (e) => { params.gateOn = e.target.checked; updateLiveDSP(); });
-      $('selMasterMode').addEventListener('change', (e) => { params.masterMode = e.target.value; updateLiveDSP(); });
-
-      // Latency Sync Controls
-      const setLatency = (ms) => {
-        params.latencyMs = Math.max(-300, Math.min(300, ms));
-        $('rngLatency').value = params.latencyMs;
-        $('valLatency').textContent = `${params.latencyMs > 0 ? '+' : ''}${params.latencyMs} ms`;
-      };
-      $('rngLatency').addEventListener('input', (e) => setLatency(Number(e.target.value)));
-      $('btnLatMinus').addEventListener('click', () => setLatency(params.latencyMs - 10));
-      $('btnLatPlus').addEventListener('click', () => setLatency(params.latencyMs + 10));
-
-      // File Uploads (Backing & Vocal)
-      $('btnLoadBacking').addEventListener('click', () => $('fileBacking').click());
-      $('fileBacking').addEventListener('change', async (e) => {
-        const f = e.target.files[0];
-        if (!f) return;
-        try {
-          await ensureAudioCtx();
-          showToast('⏳ Decoding karaoke track...');
-          backingBuffer = await audioCtx.decodeAudioData(await f.arrayBuffer());
-          $('backingFileName').textContent = `🎵 ${f.name} (${formatTime(backingBuffer.duration)})`;
-          showToast('✅ Karaoke track loaded!');
-        } catch (err) {
-          showToast('❌ Unsupported audio file.');
-        }
-      });
-
-      $('btnUploadVocal').addEventListener('click', () => $('fileVocal').click());
-      $('fileVocal').addEventListener('change', async (e) => {
-        const f = e.target.files[0];
-        if (!f) return;
-        try {
-          await ensureAudioCtx();
-          showToast('⏳ Decoding vocal file...');
-          vocalBuffer = await audioCtx.decodeAudioData(await f.arrayBuffer());
-          $('vocalTakeBadge').textContent = `✅ Vocal: ${formatTime(vocalBuffer.duration)}`;
-          showToast('✅ Vocal loaded! Tap Play to mix.');
-        } catch (err) {
-          showToast('❌ Unsupported vocal file.');
-        }
-      });
-
-      $('btnClearVocal').addEventListener('click', () => {
-        stopPlayback();
-        vocalBuffer = null;
-        $('vocalTakeBadge').textContent = 'No Vocal Recorded';
-        showToast('🗑️ Vocal cleared.');
-      });
-
-      // Solo & Mute
-      $('btnSoloVocal').addEventListener('click', () => {
-        isSoloVocal = !isSoloVocal;
-        $('btnSoloVocal').className = isSoloVocal
-          ? 'py-2 px-2 rounded-xl bg-amber-500 text-slate-950 text-[11px] font-extrabold transition'
-          : 'py-2 px-2 rounded-xl bg-[#0D101A] border border-[#232A3E] text-[11px] font-bold text-slate-300 transition';
-        updateLiveDSP();
-      });
-
-      $('btnMuteBacking').addEventListener('click', () => {
-        isMuteBacking = !isMuteBacking;
-        $('btnMuteBacking').className = isMuteBacking
-          ? 'py-2 px-2 rounded-xl bg-red-600 text-white text-[11px] font-extrabold transition'
-          : 'py-2 px-2 rounded-xl bg-[#0D101A] border border-[#232A3E] text-[11px] font-bold text-slate-300 transition';
-        updateLiveDSP();
-      });
-
-      // Transport Dock
-      $('btnRewind').addEventListener('click', () => {
-        playOffset = 0;
-        if (isPlaying) startPlayback();
-      });
-      $('btnRecord').addEventListener('click', () => {
-        if (isRecording) stopRecording();
-        else startRecording();
-      });
-      $('btnPlay').addEventListener('click', () => {
-        if (isPlaying) stopPlayback();
-        else startPlayback();
-      });
-      $('btnFxBypass').addEventListener('click', () => {
-        isFxBypassed = !isFxBypassed;
-        $('lblFxState').textContent = isFxBypassed ? 'RAW' : 'FX ON';
-        $('btnFxBypass').className = isFxBypassed
-          ? 'px-3 h-11 rounded-xl bg-slate-800 border border-slate-500 text-slate-300 text-[11px] font-extrabold flex flex-col items-center justify-center leading-tight active:scale-95 transition'
-          : 'px-3 h-11 rounded-xl bg-amber-500/20 border border-amber-400 text-amber-300 text-[11px] font-extrabold flex flex-col items-center justify-center leading-tight active:scale-95 transition';
-        updateLiveDSP();
-        showToast(isFxBypassed ? '🔇 A/B Compare: RAW DRY VOCAL' : '✨ A/B Compare: STUDIO FX ON');
-      });
-
-      // Presets & Custom Preset Storage
-      function activatePresetBtn(targetBtn) {
-        document.querySelectorAll('.preset-btn').forEach((b) => {
-          b.className = 'preset-btn text-left p-2.5 rounded-xl bg-[#0D101A] border border-[#232A3E] transition';
-        });
-        if (targetBtn) {
-          targetBtn.className = 'preset-btn text-left p-2.5 rounded-xl bg-[#0D101A] border border-cyan-400 ring-1 ring-cyan-400/40 transition';
-        }
-      }
-
-      document.querySelectorAll('.preset-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const p = PRESETS[btn.dataset.preset];
-          if (!p) return;
-          Object.assign(params, p);
-          syncUIFromParams();
-          updateLiveDSP();
-          activatePresetBtn(btn);
-          showToast(`✨ Preset: ${btn.querySelector('div').textContent}`);
-        });
-      });
-
-      function renderSavedPresetButton() {
-        const raw = localStorage.getItem('cinema_vocal_my_preset');
-        if (!raw) return;
-        let btn = $('btnMySavedPreset');
-        if (!btn) {
-          btn = document.createElement('button');
-          btn.id = 'btnMySavedPreset';
-          btn.className = 'preset-btn text-left p-2.5 rounded-xl bg-[#0D101A] border border-[#232A3E] transition';
-          btn.innerHTML = `<div class="text-xs font-bold text-amber-300">⭐ My Saved Preset</div><div class="text-[10px] text-slate-400">మీ కస్టమ్ సెట్టింగ్స్</div>`;
-          btn.addEventListener('click', () => {
-            const saved = JSON.parse(localStorage.getItem('cinema_vocal_my_preset'));
-            if (saved) {
-              Object.assign(params, saved);
-              syncUIFromParams();
-              updateLiveDSP();
-              activatePresetBtn(btn);
-              showToast('⭐ Loaded My Saved Preset!');
-            }
-          });
-          $('presetsGrid').appendChild(btn);
-        }
-      }
-
-      $('btnSavePreset').addEventListener('click', () => {
-        localStorage.setItem('cinema_vocal_my_preset', JSON.stringify(params));
-        renderSavedPresetButton();
-        showToast('💾 My Preset Saved!');
-      });
-
-      // Export Buttons
-      $('btnExportMix').addEventListener('click', () => exportStudioWAV(true));
-      $('btnExportVocal').addEventListener('click', () => exportStudioWAV(false));
-
-      // Setup Guide Modal
-      const toggleModal = (show) => $('guideModal').classList.toggle('hidden', !show);
-      $('btnOpenGuide').addEventListener('click', () => toggleModal(true));
-      $('btnCloseGuide').addEventListener('click', () => toggleModal(false));
-      $('btnCloseGuideBottom').addEventListener('click', () => toggleModal(false));
-
-      // Boot
-      syncUIFromParams();
-      renderSavedPresetButton();
-    })();
-  </script>
+  // ================= INIT =================
+  syncUIFromParams();
+  resizeCanvas();
+  drawTimeline();
+  loop();
+})();
+</script>
 </body>
 </html>
-```
